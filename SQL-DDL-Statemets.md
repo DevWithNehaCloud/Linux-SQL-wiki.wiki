@@ -1,0 +1,49 @@
+1. create a table.
+
+CREATE TABLE emp_test1 (
+    emp_id      NUMBER(6),
+    first_name  VARCHAR2(50),
+    last_name   VARCHAR2(50) ,
+    email       VARCHAR2(100),
+    hire_date   DATE,
+    salary      NUMBER(8, 2),
+    dept_id     NUMBER(4)
+);
+
+<img width="746" height="323" alt="image" src="https://github.com/user-attachments/assets/8d7ccfd3-daa4-490d-9110-6dd6a3452685" />
+
+to see this
+desc emp_test1;
+
+<img width="1141" height="312" alt="image" src="https://github.com/user-attachments/assets/b1458ff6-1ad8-40b8-9878-584af23c0bda" />
+
+2. Alter table add column contact number.
+
+alter table emp_test1 add contact_no number(10);
+
+<img width="831" height="107" alt="image" src="https://github.com/user-attachments/assets/f0c326eb-ae45-4a9c-9c67-d060302e0ab6" />
+ now desc emp_test1;
+
+<img width="1092" height="338" alt="image" src="https://github.com/user-attachments/assets/7d9e7660-3d3d-4bd1-a780-6cc23a7507b1" />
+
+3. Rename column salary to sal.
+
+alter table emp_test1 rename column salary to sal;
+
+<img width="1118" height="452" alt="image" src="https://github.com/user-attachments/assets/db87d1ee-3c33-452c-95d2-4649fed01ab5" />
+
+4. alter the field sal datatype.
+
+alter table emp_test1 modify sal number(10,2);
+
+<img width="1147" height="652" alt="image" src="https://github.com/user-attachments/assets/1a984f72-357b-435e-a0f2-d1810cfc6ab6" />
+
+5. drop the column email.
+
+alter table emp_test1 drop column email;
+
+<img width="1131" height="412" alt="image" src="https://github.com/user-attachments/assets/8d7135ef-21b1-4179-8df5-a472358f6be2" />
+
+
+
+
