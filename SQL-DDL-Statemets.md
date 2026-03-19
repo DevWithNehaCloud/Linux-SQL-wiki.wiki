@@ -44,6 +44,23 @@ alter table emp_test1 drop column email;
 
 <img width="1131" height="412" alt="image" src="https://github.com/user-attachments/assets/8d7135ef-21b1-4179-8df5-a472358f6be2" />
 
+7. insert values into emp_test1 table.
+
+insert into emp_test1 (emp_id,first_name,sal) values(1,'Neha', 90000);
+
+<img width="1125" height="471" alt="image" src="https://github.com/user-attachments/assets/84fd1f41-ba35-482e-aac3-6369bd3890f9" />
+
+to insert user defined values at run time.
+
+insert into emp_test1 (emp_id,first_name,sal) values (&emp_id,'&first_name',&sal);
+
+<img width="1142" height="328" alt="image" src="https://github.com/user-attachments/assets/62700a03-accb-48de-8b54-009aa50c3863" />
+
+**To repeat press  / or r**
+
+
+
+
 
 
 
