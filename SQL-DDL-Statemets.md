@@ -69,8 +69,8 @@ delete from tablename; you can rollback the data with the command **rollback;**
 drop table tablename;
 truncate table tablename; (permanent delete no rollback)
 
-NOte:- DDL (Autocommit can't rollback)
-       DML (commit and rollback)
+**Note:- DDL (Autocommit can't rollback)**
+       **DML (commit and rollback)**
 
 
 
