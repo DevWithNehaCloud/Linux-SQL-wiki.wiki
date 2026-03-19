@@ -60,11 +60,17 @@ insert into emp_test1 (emp_id,first_name,sal) values (&emp_id,'&first_name',&sal
 
 8. To delete all the records from table.
 
-delete from tablename;
+delete from tablename; you can rollback the data with the command **rollback;**
+
+
 
 9. drop table with all the records.
 
 drop table tablename;
+truncate table tablename; (permanent delete no rollback)
+
+NOte:- DDL (Autocommit can't rollback)
+       DML (commit and rollback)
 
 
 
