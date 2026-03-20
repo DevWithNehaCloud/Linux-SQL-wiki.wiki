@@ -60,7 +60,7 @@ insert into emp_test1 (emp_id,first_name,sal) values (&emp_id,'&first_name',&sal
 
 8. To delete all the records from table.
 
-delete from tablename; you can rollback the data with the command **rollback;**
+delete from tablename; you can rollback the data with the command **rollback;** but in only case if you have committ the query first.
 
 
 
@@ -71,6 +71,23 @@ truncate table tablename; (permanent delete no rollback)
 
 **Note:- DDL (Autocommit can't rollback)**
        **DML (commit and rollback)**
+
+
+10. To create a copy of any table without records.
+
+CREATE TABLE emp_new AS 
+SELECT * FROM emp_test WHERE 1=2;
+or 
+CREATE TABLE emp_new AS 
+SELECT * FROM emp_test WHERE emp_id is null;
+
+
+11. To create a copy of any table with records.
+
+CREATE TABLE emp_new AS 
+SELECT * FROM emp_test;
+
+
 
 
 
