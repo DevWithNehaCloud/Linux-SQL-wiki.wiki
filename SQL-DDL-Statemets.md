@@ -76,7 +76,7 @@ truncate table tablename; (permanent delete no rollback)
 10. To create a copy of any table without records.
 
 CREATE TABLE emp_new AS 
-SELECT * FROM emp_test WHERE 1=2;
+SELECT * FROM emp_test WHERE 1=2; or 1=0; because these conditions always false never be true and data will not copied.
 or 
 CREATE TABLE emp_new AS 
 SELECT * FROM emp_test WHERE emp_id is null;
