@@ -79,6 +79,14 @@ Example: Fault Domains in us-ashburn-1-AD1
 <img width="1065" height="558" alt="image" src="https://github.com/user-attachments/assets/5155c65b-cc02-465c-a151-fd9e4b94e2af" />
 
 
+| Feature | Region | Availability Domain (AD) | Fault Domain (FD) |
+| :--- | :--- | :--- | :--- |
+| **What is it?** | Geographic Location | Isolated Data Center | Logical Rack/Hardware group |
+| **Protects against** | Entire Country/Area disaster | Entire Data Center failure | Single Rack/Hardware failure |
+| **Hierarchy** | Top Level | Inside a Region | Inside an AD |
+| **Number** | Dozens globally | 1 or 3 per Region | Exactly 3 per AD |
+
+
 # Tenancy 
 
 In Oracle Cloud Infrastructure (OCI), a Tenancy is the most basic building block of your account. **It is a secure, isolated partition where you create, organize, and manage your cloud resources.**
