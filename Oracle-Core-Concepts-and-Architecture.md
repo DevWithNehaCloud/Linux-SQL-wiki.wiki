@@ -75,6 +75,10 @@ Example: Fault Domains in us-ashburn-1-AD1
 
 ✔ Best Practice: Deploy VMs across different Fault Domains to minimize failure impact.
 
+
+<img width="1065" height="558" alt="image" src="https://github.com/user-attachments/assets/5155c65b-cc02-465c-a151-fd9e4b94e2af" />
+
+
 # Tenancy 
 
 In Oracle Cloud Infrastructure (OCI), a Tenancy is the most basic building block of your account. **It is a secure, isolated partition where you create, organize, and manage your cloud resources.**
