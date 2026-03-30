@@ -14,7 +14,7 @@ OCI provides multiple Regions worldwide (e.g., us-ashburn-1, uk-london-1, ap-mum
 
 **Geographic Isolation:**
 
- Regions are hundreds or thousands of kilometers apart. This ensures that a natural disaster in one region (like a flood in Mumbai) doesn't affect another region (like Hyderabad).
+ **Regions are hundreds or thousands of kilometers apart. This ensures that a natural disaster in one region (like a flood in Mumbai) doesn't affect another region (like Hyderabad).**
 
 **Data Sovereignty:** Since you are in India, you might choose the India West (Mumbai) region to ensure your data stays within the country's borders for legal or compliance reasons.
 
