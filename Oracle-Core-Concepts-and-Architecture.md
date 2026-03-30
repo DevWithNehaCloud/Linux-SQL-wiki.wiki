@@ -2,7 +2,7 @@
 ********
 
 In Oracle Cloud Infrastructure (OCI), a Region is the top level of the physical infrastructure. It is a specific geographic area (like Mumbai, Hyderabad, London, or Ashburn) that contains one or more isolated data centers.
-or A Region in OCI is a geographical area where Oracle has multiple data centers (Availability Domains and Fault Domains).
+or **A Region in OCI is a geographical area where Oracle has multiple data centers (Availability Domains and Fault Domains).**
 
 Each Region is independent and isolated from others.
 Resources within a Region can communicate with low latency.
