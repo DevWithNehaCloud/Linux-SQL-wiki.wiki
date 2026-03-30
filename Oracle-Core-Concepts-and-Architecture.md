@@ -56,7 +56,7 @@ Example: ADs in the us-ashburn-1 Region
 ├── us-ashburn-1-AD2 (Availability Domain 2)
 ├── us-ashburn-1-AD3 (Availability Domain 3)
 
-🔹 # Fault Domain (FD) in OCI :
+ # Fault Domain (FD) in OCI :
 
 
 
