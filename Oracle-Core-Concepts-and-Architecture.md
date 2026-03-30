@@ -95,3 +95,32 @@ The Tenancy: Is your private office suite within that building.
 The Key: You have the "Master Key" (Administrator access) to this suite. No one from another office can enter your suite, and you cannot enter theirs.
 
 The Rooms: Inside your office suite, you can build "Rooms" (Compartments) to organize your files and equipment.
+
+# on-prem vs cloud
+
+The simplest way to understand the difference is the "Pizza as a Service" analogy: On-Prem is like making pizza at home from scratch (you own the oven, the gas, and the ingredients), while Cloud is like going to a restaurant or ordering delivery (someone else manages the kitchen, and you just enjoy the meal).
+
+# 1. On-Premises (Traditional IT)
+
+In an On-Prem setup, your company owns the physical building, the cooling, the power, and the server racks.
+
+Ownership: You buy the hardware (CapEx - Capital Expenditure). This is expensive upfront.
+
+Control: You have total control over the physical security and the hardware configuration.
+
+Maintenance: Your IT team is responsible for replacing broken hard drives, updating firmware, and managing electricity.
+
+Scalability: If you need more power, you have to buy a new server, wait for it to be delivered, and manually install it (this can take weeks).
+
+# 2. Cloud Computing (Modern IT)
+
+In the Cloud (like Oracle Cloud), you "rent" resources from a provider over the internet.
+
+Expense: You pay only for what you use (OpEx - Operational Expenditure). It’s a monthly subscription or hourly rate.
+
+Management: The provider (Oracle) manages the physical security, the power, and the hardware. You only manage your data and applications.
+
+Scalability: If your application gets busy, you can add 10 more servers in minutes with a few clicks in the OCI console.
+
+Reliability: Since the Cloud uses Regions, ADs, and FDs, your data is automatically protected against hardware failures.
+
