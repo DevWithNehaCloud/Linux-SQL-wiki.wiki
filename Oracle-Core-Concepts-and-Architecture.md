@@ -124,3 +124,5 @@ Scalability: If your application gets busy, you can add 10 more servers in minut
 
 Reliability: Since the Cloud uses Regions, ADs, and FDs, your data is automatically protected against hardware failures.
 
+
+
