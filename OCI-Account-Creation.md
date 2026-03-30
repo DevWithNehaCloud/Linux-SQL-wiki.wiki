@@ -19,6 +19,19 @@
 
 6 Enter your credit card details(make sure that the address should be same as mention in the credit card and also in your credit card international transaction should be enable.) once it is successfully done click on close and tick on start my free trial.
 
+
+                **If you are using it for client**
+
+Cloud Account Name: Tenancy Name(Used to login into Oracle Cloud) – Always ask the client which account name they want(because they might use it as a tag for their billings)
+
+Home Region : We can select any Region because the billing structure is same for all regions[Preference – US EAST (Ashburn)]
+
+Address : Give the client’s address.
+
+Add Payment Verification Method : Add client’s details.
+
+Account created , now we have to login(Cloud Account Name – Tenancy Name).
+
 7. Now click on sign in.(remember your tenancy name that you have given)
 
 8. Put your user id or email and password click on login.
