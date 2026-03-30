@@ -125,4 +125,13 @@ Scalability: If your application gets busy, you can add 10 more servers in minut
 Reliability: Since the Cloud uses Regions, ADs, and FDs, your data is automatically protected against hardware failures.
 
 
+| Feature | On-Premises | Cloud (OCI/AWS) |
+| :--- | :--- | :--- |
+| **Cost Model** | **CapEx:** High upfront cost. | **OpEx:** Pay-as-you-go. |
+| **Deployment** | Takes weeks or months. | Takes minutes or seconds. |
+| **Maintenance** | You handle hardware & power. | Provider handles all hardware. |
+| **Scalability** | Difficult and slow. | Highly elastic (Auto-scaling). |
+| **Security** | You are responsible for everything. | **Shared Responsibility:** They secure the "Cloud", you secure your "Data". |
+
+
 
