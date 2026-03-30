@@ -74,3 +74,20 @@ Example: Fault Domains in us-ashburn-1-AD1
 ├── Fault Domain 3
 
 ✔ Best Practice: Deploy VMs across different Fault Domains to minimize failure impact.
+
+# Tenancy 
+
+In Oracle Cloud Infrastructure (OCI), a Tenancy is the most basic building block of your account. **It is a secure, isolated partition where you create, organize, and manage your cloud resources.**
+
+Think of a Tenancy as your "Private Cloud Account." When you sign up for OCI, Oracle carves out a specific piece of their global infrastructure just for you.
+
+1. The "Office Building" Analogy
+To understand a Tenancy, imagine a massive skyscraper (Oracle's Global Cloud):
+
+The Skyscraper: Is the entire Oracle Cloud Infrastructure.
+
+The Tenancy: Is your private office suite within that building.
+
+The Key: You have the "Master Key" (Administrator access) to this suite. No one from another office can enter your suite, and you cannot enter theirs.
+
+The Rooms: Inside your office suite, you can build "Rooms" (Compartments) to organize your files and equipment.
