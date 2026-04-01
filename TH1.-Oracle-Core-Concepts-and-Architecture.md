@@ -106,8 +106,6 @@ The Rooms: Inside your office suite, you can build "Rooms" (Compartments) to org
 
 # on-prem vs cloud
 
-The simplest way to understand the difference is the "Pizza as a Service" analogy: On-Prem is like making pizza at home from scratch (you own the oven, the gas, and the ingredients), while Cloud is like going to a restaurant or ordering delivery (someone else manages the kitchen, and you just enjoy the meal).
-
 # 1. On-Premises ((Self-Managed Infrastructure))
 
 On-premises means a company runs its own data center. All the hardware, software, and data stay inside the organization’s physical facilities. The internal IT team is responsible for every single detail: purchasing servers, setting up storage, managing networking, ensuring physical security, and maintaining power and cooling systems.
@@ -149,6 +147,10 @@ Reliability: Since the Cloud uses Regions, ADs, and FDs, your data is automatica
 
 
 <img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/8453edcb-e0a1-4223-bab7-25e7fcdbfe6a" />
+
+
+The simplest way to understand the difference is the "Pizza as a Service" analogy: On-Prem is like making pizza at home from scratch (you own the oven, the gas, and the ingredients), while Cloud is like going to a restaurant or ordering delivery (someone else manages the kitchen, and you just enjoy the meal).
+
 
 
 
