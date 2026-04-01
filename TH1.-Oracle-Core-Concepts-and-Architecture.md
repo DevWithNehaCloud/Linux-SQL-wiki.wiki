@@ -148,4 +148,8 @@ Reliability: Since the Cloud uses Regions, ADs, and FDs, your data is automatica
 | **Security** | You are responsible for everything. | **Shared Responsibility:** They secure the "Cloud", you secure your "Data". |
 
 
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/8453edcb-e0a1-4223-bab7-25e7fcdbfe6a" />
+
+
+
 
