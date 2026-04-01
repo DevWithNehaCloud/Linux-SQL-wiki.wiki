@@ -108,9 +108,13 @@ The Rooms: Inside your office suite, you can build "Rooms" (Compartments) to org
 
 The simplest way to understand the difference is the "Pizza as a Service" analogy: On-Prem is like making pizza at home from scratch (you own the oven, the gas, and the ingredients), while Cloud is like going to a restaurant or ordering delivery (someone else manages the kitchen, and you just enjoy the meal).
 
-# 1. On-Premises (Traditional IT)
+# 1. On-Premises ((Self-Managed Infrastructure))
 
-In an On-Prem setup, your company owns the physical building, the cooling, the power, and the server racks.
+On-premises means a company runs its own data center. All the hardware, software, and data stay inside the organization’s physical facilities. The internal IT team is responsible for every single detail: purchasing servers, setting up storage, managing networking, ensuring physical security, and maintaining power and cooling systems.
+
+Key Benefit: Gives the business complete control over its physical hardware and data security.
+
+Key Challenge: Requires higher upfront costs (CapEx) and 24/7 manual responsibility for maintenance.
 
 Ownership: You buy the hardware (CapEx - Capital Expenditure). This is expensive upfront.
 
@@ -122,7 +126,9 @@ Scalability: If you need more power, you have to buy a new server, wait for it t
 
 # 2. Cloud Computing (Modern IT)
 
-In the Cloud (like Oracle Cloud), you "rent" resources from a provider over the internet.
+Cloud Computing is a modern IT delivery model that provides on-demand access to computing resources—including servers, storage, networking, and applications—over the internet. Instead of building and maintaining physical data centers, organizations "subscribe" to global providers like Oracle Cloud Infrastructure (OCI), AWS, Azure, or GCP.
+
+This model allows businesses to deploy infrastructure instantly, scaling resources up or down based on real-time needs, without the burden of heavy upfront hardware costs or manual maintenance.
 
 Expense: You pay only for what you use (OpEx - Operational Expenditure). It’s a monthly subscription or hourly rate.
 
