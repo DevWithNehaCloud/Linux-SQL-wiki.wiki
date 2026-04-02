@@ -108,6 +108,12 @@ Account Identity: Your tenancy is linked to your billing account.
 
 Global Reach: While your tenancy has a "Home Region," you can use it to manage resources in Oracle data centers all over the world.
 
+
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/e7f0587b-9af0-4af2-a20e-196841b990d2" />
+
+
+
+
 # on-prem vs cloud
 
 # 1. On-Premises ((Self-Managed Infrastructure))
