@@ -27,4 +27,17 @@ When provisioning the sequential downstream tracks (swiggy_dev_storage and swigg
 compartment_parent_id = module.swiggy_dev_parent.compartment_id
 
 
-🧠 Architectural Summary for Future Reference:$$\text{OCI Runtime Engine (.id)} \longrightarrow \text{Exposed Envelope (output "compartment\_id")} \longrightarrow \text{Child Consumed Argument (.compartment\_id)}$$Without this orchestration chain, deploying a multi-tier infrastructure in a single automated execution track is impossible because the child layers would execute in a blind state without their tracking parent coordinates.
+### 🧠 Architectural Summary for Future Reference
+
+Here is the exact data flow chain during execution:
+
+1. 🚀 OCI Cloud Infrastructure Engine
+   └── Generates the real live OCID string as a built-in attribute: `.id`
+   
+2. 📦 Shared Module Wrapper (outputs.tf)
+   └── Packs that raw ID into a clean public envelope named: `compartment_id`
+   
+3. 🛠️ Dev Workspace Caller (compartment.tf)
+   └── Child modules catch that envelope instantly using: `module.swiggy_dev_parent.compartment_id`
+
+Without this automated chain, deploying a multi-tier infrastructure in a single execution track is impossible because child layers cannot look into the cloud or see other modules without a public output envelope.
