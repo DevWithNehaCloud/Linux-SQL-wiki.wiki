@@ -16,7 +16,7 @@ output "compartment_id" {
   value = oci_identity_compartment.my_compartment.id
 }
 
-
+```
 compartment_id acts as a custom public label/envelope holding that dynamic runtime value.
 
 3. Consuming the Variable in Child Modules (compartment.tf)
