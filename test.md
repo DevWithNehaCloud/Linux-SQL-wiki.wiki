@@ -106,9 +106,10 @@ module "compute_instances" {
 | **Commands & Workflow** | Often required running `terraform init` again if module paths/configs shifted drastically. Plans were heavier. | **Standard Workflow.** Direct `terraform plan` and `apply` work seamlessly. No redundant inits. |
 
 
-4. Summary of Benefits
-DRY (Don't Repeat Yourself): The infrastructure code is decoupled from the data. Engineers only touch the data file (.tfvars) to scale infrastructure.
+## 4. Summary of Benefits
 
-Blast Radius Reduction: Managing infrastructure as a map makes it easier for Terraform to identify exactly which instance is being added, updated, or destroyed without affecting others.
+### 1. DRY (Don't Repeat Yourself): The infrastructure code is decoupled from the data. Engineers only touch the data file (.tfvars) to scale infrastructure.
 
-Easier Maintenance: Adding or removing an instance is now just a matter of adding or deleting a few lines of configuration in the terraform.tfvars file, without changing the core infrastructure code.
+### 2. Blast Radius Reduction: Managing infrastructure as a map makes it easier for Terraform to identify exactly which instance is being added, updated, or destroyed without affecting others.
+
+### 3. Easier Maintenance: Adding or removing an instance is now just a matter of adding or deleting a few lines of configuration in the terraform.tfvars file, without changing the core infrastructure code.
