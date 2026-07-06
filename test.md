@@ -95,7 +95,7 @@ module "compute_instances" {
 | Feature | Old Approach (Static Modules) | New Approach (Dynamic `for_each`) |
 | :--- | :--- | :--- |
 | **Adding a New Instance** | Had to copy-paste the entire `module` block in `instance.tf`. | Just add a few lines of configuration in `terraform.tfvars`. |
-| **Code Duplication** | High. `instance.tf` grew longer and messy with every new server. | Zero. The module block remains exactly 10 lines long forever. |
+| **Code Duplication** | High. `instance.tf` grew longer and messy with every new server. | Minimal and Clean. The configuration file size depends on infrastructure features, not on the number of instances you deploy. |
 | **Performance** | Slower. Terraform had to evaluate multiple distinct module graphs. | **Much Faster.** Terraform treats it as a single resource map. |
 | **Commands & Workflow** | Often required running `terraform init` again if module paths/configs shifted drastically. Plans were heavier. | **Standard Workflow.** Direct `terraform plan` and `apply` work seamlessly. No redundant inits. |
 
