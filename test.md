@@ -5,34 +5,38 @@ This document outlines the transition of our Compute Infrastructure provisioning
 📂 Old Structure (Static/Manual Approach)
 In our previous setup, if we wanted to deploy multiple instances, we had to declare separate module blocks for each instance.
 
+### 📂 Old Structure (Static/Manual Approach)
+
+```
 compute_service/
 ├── dev/
-│   ├── instance.tf          # Contained multiple manual 'module' blocks
+│   ├── instance.tf
 │   ├── private_key.pem
 │   ├── provider.tf
 │   ├── terraform.tfstate
 │   └── variables.tf
 └── instance_module/
-    ├── main.tf              # Base resource declaration
-    └── variables.tf         # Input variables for single instance
+    ├── main.tf
+    └── variables.tf
 
+```
 
 📂 New Structure (Advanced Dynamic Approach)
 Now, we have centralized our configuration data inside a .tfvars file and use a single module block driven by a loop.
 
-
+```
 compute_service/
 ├── dev/
-│   ├── instance.tf          # Contains ONLY ONE module block with a 'for_each' loop
-│   ├── terraform.tfvars     # NEW: Stores all instance configurations (Map data)
-│   ├── variables.tf         # NEW: Defines the 'instance_map' variable type
+│   ├── instance.tf
+│   ├── terraform.tfvars
+│   ├── variables.tf
 │   ├── private_key.pem
 │   ├── provider.tf
 │   └── terraform.tfstate
 └── instance_module/
-    ├── main.tf              # Unchanged (reusable base)
+    ├── main.tf
     └── variables.tf
-
+```
 
 📌 [Insert Screenshot: Your new directory structure showing dev/terraform.tfvars and variables.tf]
 
@@ -41,7 +45,7 @@ A. The Input Data (dev/terraform.tfvars)
 Instead of writing Terraform code for every new server, we now just add a new block of data (configuration) inside this file.
 
 
-
+```
 instance_map = {
   "web-server-01" = {
     instance_name = "dev-web-01"
@@ -49,6 +53,7 @@ instance_map = {
     memory        = "16"
     ocpus         = "2"
   },
+
   "db-server-01" = {
     instance_name = "dev-db-01"
     shape         = "VM.Standard.E4.Flex"
@@ -56,13 +61,14 @@ instance_map = {
     ocpus         = "4"
   }
 }
+```
 
 What does terraform.tfvars do?
 It acts as a pure data sheet. It doesn't contain logic; it only feeds values (like name, shape, memory) into the variables defined in Terraform.
 
 B. The Variable Definition (dev/variables.tf)
 We defined a complex variable type (map(object)) to accept the structured data from the .tfvars file.
-
+```
 variable "instance_map" {
   type = map(object({
     instance_name = string
@@ -71,11 +77,11 @@ variable "instance_map" {
     ocpus         = string
   }))
 }
-
+```
 C. The Dynamic Dynamic Loop (dev/instance.tf)
 Instead of duplicating module blocks, we use a single block that automatically scales based on the data provided in terraform.tfvars.
 
-
+```
 module "compute_instances" {
   source   = "../instance_module"
   for_each = var.instance_map
@@ -86,7 +92,7 @@ module "compute_instances" {
   memory        = each.value.memory
   ocpus         = each.value.ocpus
 }
-
+```
 📌 [Insert Screenshot: Your new instance.tf and terraform.tfvars code side-by-side]
 
 
