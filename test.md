@@ -42,8 +42,8 @@ compute_service/
 <img width="372" height="552" alt="image" src="https://github.com/user-attachments/assets/f7747c28-0178-4b52-aa5e-9308acb3b1ca" />
 
 
-### ### 2. Key Code Changes
-### ### A. The Input Data (dev/terraform.tfvars)
+### 2. Key Code Changes
+### A. The Input Data (dev/terraform.tfvars)
 Instead of writing Terraform code for every new server, we now just add a new block of data (configuration) inside this file.
 
 
@@ -81,7 +81,7 @@ instance_map={
 What does terraform.tfvars do?
 It acts as a pure data sheet. It doesn't contain logic; it only feeds values (like name, shape, memory) into the variables defined in Terraform.
 
-### ### B. The Variable Definition (dev/variables.tf)
+### B. The Variable Definition (dev/variables.tf)
 We defined a complex variable type (map(object)) to accept the structured data from the .tfvars file.
 ```
 variable "instance_map" {
@@ -101,7 +101,7 @@ type=map(object({
 ```
 <img width="907" height="459" alt="image" src="https://github.com/user-attachments/assets/0071b34f-968c-4f05-babc-08eabc100a5e" />
 
-### ### C. The Dynamic Dynamic Loop (dev/instance.tf)
+### C. The Dynamic Dynamic Loop (dev/instance.tf)
 Instead of duplicating module blocks, we use a single block that automatically scales based on the data provided in terraform.tfvars.
 
 ```
@@ -169,8 +169,8 @@ Now, verifying in console
 
 ## 4. Summary of Benefits
 
-### 1. DRY (Don't Repeat Yourself): The infrastructure code is decoupled from the data. Engineers only touch the data file (.tfvars) to scale infrastructure.
+ 1. DRY (Don't Repeat Yourself): The infrastructure code is decoupled from the data. Engineers only touch the data file (.tfvars) to scale infrastructure.
 
-### 2. Blast Radius Reduction: Managing infrastructure as a map makes it easier for Terraform to identify exactly which instance is being added, updated, or destroyed without affecting others.
+2. Blast Radius Reduction: Managing infrastructure as a map makes it easier for Terraform to identify exactly which instance is being added, updated, or destroyed without affecting others.
 
-### 3. Easier Maintenance: Adding or removing an instance is now just a matter of adding or deleting a few lines of configuration in the terraform.tfvars file, without changing the core infrastructure code.
+3. Easier Maintenance: Adding or removing an instance is now just a matter of adding or deleting a few lines of configuration in the terraform.tfvars file, without changing the core infrastructure code.
