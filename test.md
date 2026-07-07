@@ -166,6 +166,61 @@ Now, verifying in console
 | **Performance** | Slower. Terraform had to evaluate multiple distinct module graphs. | **Much Faster.** Terraform treats it as a single resource map. |
 | **Commands & Workflow** | Often required running `terraform init` again if module paths/configs shifted drastically. Plans were heavier. | **Standard Workflow.** Direct `terraform plan` and `apply` work seamlessly. No redundant inits. |
 
+Destroy the instances one by one in terraform 
+```
+terraform destroy -target="module.dev_instance_creation["dev-instance-03"]"
+```
+
+
+### Command Executed:
+```
+terraform destroy -target="module.dev_instance_creation["dev-instance-03"]"
+
+Error Message Received:
+
+╷
+│ Error: Invalid target "module.dev_instance_creation[dev-instance-03]"
+│ 
+│ Index brackets must contain either a literal number or a literal string.
+╵
+```
+# Troubleshooting: Terraform Invalid Target Error with `for_each`
+
+## 📌 Issue Description
+When attempting to destroy a specific instance created via a modular approach using the `for_each` meta-argument, passing the target string entirely within double quotes causes a syntax parsing failure in the terminal.
+
+### 🔍 Root Cause Analysis
+The issue occurs due to quote nesting conflicts within the Linux/Bash terminal:
+
+The entire target path was wrapped in outer double quotes ("...").
+
+Inside the square brackets, the specific instance key ("dev-instance-03") also used double quotes.
+
+This causes the terminal to prematurely close the first string at the second quote mark, breaking the syntax before it ever reaches Terraform. As a result, Terraform strips the internal quotes and throws a literal string error.
+
+
+
+### 🛠️ Solution
+
+Solution: Use Outer Single Quotes ('...') — Recommended
+### The cleanest way to fix this in Linux/Bash is to wrap the entire target string in single quotes. This allows the terminal to pass the internal double quotes to Terraform exactly as written without escaping.
+
+
+
+~~~
+terraform destroy -target='module.dev_instance_creation["dev-instance-03"]'
+~~~
+OR destroy all the instances at once
+
+~~~
+terraform destroy
+~~~
+
+verifying in console
+
+<img width="1605" height="626" alt="image" src="https://github.com/user-attachments/assets/a9a54c7e-70dd-44ff-9522-69d159932927" />
+
+
 
 ## 4. Summary of Benefits
 
