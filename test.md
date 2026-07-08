@@ -1,5 +1,5 @@
-Infrastructure as Code (IaC) Migration: Static Modules to Dynamic for_each Approach
-This document outlines the transition of our Compute Infrastructure provisioning from a Static Multi-Module Approach to an Advanced Dynamic Modular Approach using Terraform maps and for_each loops.
+## Infrastructure as Code (IaC) Migration: Static Modules to Dynamic for_each Approach
+### This document outlines the transition of our Compute Infrastructure provisioning from a Static Multi-Module Approach to an Advanced Dynamic Modular Approach using Terraform maps and for_each loops.
 
 1. Old Architecture vs. New Architecture
 📂 Old Structure (Static/Manual Approach)
