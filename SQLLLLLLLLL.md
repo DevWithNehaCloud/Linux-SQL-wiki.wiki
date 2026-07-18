@@ -75,7 +75,7 @@ Swiggy_Infrastructure
 | network_module/variables.tf | Module input variables |
 | network_module/outputs.tf | Module output values |
 
-```
+
 <img width="1506" height="295" alt="image" src="https://github.com/user-attachments/assets/fae6fbbf-13ac-4d78-841c-015504b99847" />
 
 <img width="1559" height="386" alt="image" src="https://github.com/user-attachments/assets/02188278-0611-4f23-9b2b-e228c4697f01" />
