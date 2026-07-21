@@ -397,6 +397,17 @@ Dev Spoke VCN
 - Leave sufficient address space for future growth.
 - CIDR planning should be completed before Terraform implementation.
 
+## Enterprise Address Space
+
+The organization reserved the CIDR block
+10.0.0.0/16 for future network expansion.
+
+All Hub and Spoke VCNs are allocated from this address space.
+
+Where is 10.0.0.0/16 configured?
+
+It is not configured as a resource in OCI. It is part of the network planning and address management strategy. Individual VCN CIDRs such as 10.0.0.0/24 and 10.0.1.0/24 are carved out from the planned enterprise address space 10.0.0.0/16.
+
 
 ## Terraform Structure
 
