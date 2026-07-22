@@ -885,8 +885,37 @@ terraform apply
 
 
 
-**Note:-** terraform fmt formats Terraform configuration files only in the current directory, whereas terraform fmt -recursive formats Terraform files in the current directory as well as all nested subdirectories. The recursive option is commonly used in modular Terraform projects to maintain consistent formatting across the entire codebase.
+## Terraform Formatting Commands
 
+### `terraform fmt`
+
+Formats Terraform configuration files only in the **current directory**.
+
+### `terraform fmt -recursive`
+
+Formats Terraform configuration files in the **current directory and all nested subdirectories**.
+
+### Why Use `-recursive`?
+
+The `-recursive` option is commonly used in **modular Terraform projects** where code is distributed across multiple folders and modules. It ensures consistent formatting throughout the entire Terraform codebase with a single command.
+
+### Example
+
+```bash
+terraform fmt
+```
+
+Formats files only in the current folder.
+
+```bash
+terraform fmt -recursive
+```
+
+Formats files in the current folder and all subfolders.
+
+### Interview Answer
+
+> `terraform fmt` formats Terraform configuration files only in the current directory, whereas `terraform fmt -recursive` formats Terraform files in the current directory as well as all nested subdirectories. The recursive option is commonly used in modular Terraform projects to maintain consistent formatting across the entire codebase.
 
 
 
