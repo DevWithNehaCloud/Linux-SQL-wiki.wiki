@@ -897,6 +897,18 @@ terraform apply
 ~~~
 <img width="1559" height="386" alt="image" src="https://github.com/user-attachments/assets/02188278-0611-4f23-9b2b-e228c4697f01" />
 
+### verifying in Console
+
+<img width="1591" height="611" alt="image" src="https://github.com/user-attachments/assets/215ddebe-d932-4346-9d30-a712db0a7aa8" />
+
+<img width="1595" height="601" alt="image" src="https://github.com/user-attachments/assets/ff08e160-2f03-4bfc-894f-02e60ada659b" />
+
+<img width="1581" height="650" alt="image" src="https://github.com/user-attachments/assets/79465595-4b94-4051-96c6-833d48cb1a80" />
+
+<img width="1582" height="671" alt="image" src="https://github.com/user-attachments/assets/2c2ae1c4-caab-4ee1-aa72-9e10a6670ccb" />
+
+<img width="1652" height="710" alt="image" src="https://github.com/user-attachments/assets/2008e5eb-28f7-4f20-a642-a7d12532cd65" />
+
 
 
 ## Terraform Formatting Commands
