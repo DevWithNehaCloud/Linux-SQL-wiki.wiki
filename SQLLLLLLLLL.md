@@ -576,6 +576,185 @@ Swiggy_Infrastructure
 | network_module/variables.tf | Module input variables |
 | network_module/outputs.tf | Module output values |
 
+## dev/variables.tf
+
+~~~
+
+variable "compartment_id" {
+  type = string
+}
+
+variable "network_map" {
+
+  type = map(object({
+
+    vcn_name            = string
+    vcn_cidr            = string
+
+    subnet_name         = string
+    subnet_cidr         = string
+
+    route_table_name    = string
+    security_list_name  = string
+
+  }))
+}
+
+~~~
+
+## dev/terraform.tfvars
+
+
+~~~
+compartment_id = "ocid1.compartment.xxxxxxxxxxxxxxxxxxxxxxxxx"
+
+network_map = {
+
+  spoke-app-network = {
+
+    vcn_name           = "spoke-dev-vcn"
+
+    vcn_cidr           = "10.0.0.0/24"
+
+    subnet_name        = "spoke-dev-app-subnet"
+
+    subnet_cidr        = "10.0.0.0/26"
+
+    route_table_name   = "spoke-dev-route-table"
+
+    security_list_name = "spoke-dev-security-list"
+
+  }
+
+}
+~~~
+## dev/network.tf
+
+~~~
+module "network_module" {
+
+  for_each = var.network_map
+
+  source = "../network_module"
+
+  compartment_id = var.compartment_id
+
+  vcn_name = each.value.vcn_name
+
+  vcn_cidr = each.value.vcn_cidr
+
+  subnet_name = each.value.subnet_name
+
+  subnet_cidr = each.value.subnet_cidr
+
+  route_table_name = each.value.route_table_name
+
+  security_list_name = each.value.security_list_name
+
+}
+
+~~~
+
+## dev/outputs.tf
+
+~~~
+output "network_details" {
+
+  value = {
+
+    for k, v in module.network_module :
+
+    k => {
+
+      vcn_id           = v.vcn_id
+      subnet_id        = v.subnet_id
+      route_table_id   = v.route_table_id
+      security_list_id = v.security_list_id
+
+    }
+
+  }
+
+}
+~~~
+
+## network_module/variables.tf
+
+~~~
+
+variable "compartment_id" {
+  type = string
+}
+
+variable "vcn_name" {
+  type = string
+}
+
+variable "vcn_cidr" {
+  type = string
+}
+
+variable "subnet_name" {
+  type = string
+}
+
+variable "subnet_cidr" {
+  type = string
+}
+
+variable "route_table_name" {
+  type = string
+}
+
+variable "security_list_name" {
+  type = string
+}
+~~~
+## network_module/main.tf
+## VCN
+
+~~~
+
+resource "oci_core_vcn" "spoke_vcn" {
+
+  compartment_id = var.compartment_id
+
+  cidr_blocks = [
+    var.vcn_cidr
+  ]
+
+  display_name = var.vcn_name
+
+  dns_label = "spokedev"
+}
+~~~
+
+## Route Table with no route rule
+~~~
+resource "oci_core_route_table" "spoke_rt" {
+
+  compartment_id = var.compartment_id
+
+  vcn_id = oci_core_vcn.spoke_vcn.id
+
+  display_name = var.route_table_name
+
+  route_rules = []
+}
+
+~~~
+
+~~~
+
+
+
+
+
+
+
+
+
+
 
 <img width="1506" height="295" alt="image" src="https://github.com/user-attachments/assets/fae6fbbf-13ac-4d78-841c-015504b99847" />
 
