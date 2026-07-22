@@ -741,7 +741,7 @@ resource "oci_core_route_table" "spoke_rt" {
 
   route_rules = []
 }
-
+~~~
 ## Security List
 
 ~~~
