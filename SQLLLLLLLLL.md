@@ -742,9 +742,148 @@ resource "oci_core_route_table" "spoke_rt" {
   route_rules = []
 }
 
-~~~
+## Security List
 
 ~~~
+resource "oci_core_security_list" "spoke_sl" {
+
+  compartment_id = var.compartment_id
+
+  vcn_id = oci_core_vcn.spoke_vcn.id
+
+  display_name = var.security_list_name
+
+  ingress_security_rules {
+
+    protocol = "6"
+
+    source = "0.0.0.0/0"
+
+    tcp_options {
+
+      min = 22
+      max = 22
+
+    }
+  }
+
+  egress_security_rules {
+
+    protocol = "all"
+
+    destination = "0.0.0.0/0"
+
+  }
+}
+
+~~~
+
+## Private App Subnet
+
+~~~
+
+resource "oci_core_subnet" "app_subnet" {
+
+  compartment_id = var.compartment_id
+
+  vcn_id = oci_core_vcn.spoke_vcn.id
+
+  cidr_block = var.subnet_cidr
+
+  display_name = var.subnet_name
+
+  prohibit_public_ip_on_vnic = true
+
+  route_table_id = oci_core_route_table.spoke_rt.id
+
+  security_list_ids = [
+    oci_core_security_list.spoke_sl.id
+  ]
+
+  dns_label = "appsubnet"
+}
+~~~
+
+## network_module/outputs.tf
+~~~
+output "vcn_id" {
+  value = oci_core_vcn.spoke_vcn.id
+}
+
+output "subnet_id" {
+  value = oci_core_subnet.app_subnet.id
+}
+
+output "route_table_id" {
+  value = oci_core_route_table.spoke_rt.id
+}
+
+output "security_list_id" {
+  value = oci_core_security_list.spoke_sl.id
+}
+~~~
+
+## Terraform will create
+~~~
+Swiggy-Dev-Network
+│
+├── spoke-dev-vcn
+│   CIDR: 10.0.0.0/24
+│
+├── spoke-dev-app-subnet
+│   CIDR: 10.0.0.0/26
+│
+├── spoke-dev-route-table
+│   Empty
+│
+└── spoke-dev-security-list
+    TCP 22 Open
+
+~~~
+
+If tomorrow we need to create 5 more Spoke VCNs So without modifying the code, you'll just add a new entry to terraform.tfvars
+
+## Now run the commands
+### 1. Format
+~~~
+terraform fmt -recursive
+
+~~~
+
+### 2. Initialize
+~~~
+terraform init
+~~~
+
+### 3. validate
+~~~
+terraform validate
+~~~
+
+Expected:
+Success! The configuration is valid.
+
+### 4. Plan
+~~~
+terraform plan
+~~~
+
+### 5. Apply
+
+~~~
+terraform apply
+~~~
+
+
+If everything is good then output should be
+
+Plan: 4 to add, 0 to change, 0 to destroy.
+
+**Note:-** terraform fmt formats Terraform configuration files only in the current directory, whereas terraform fmt -recursive formats Terraform files in the current directory as well as all nested subdirectories. The recursive option is commonly used in modular Terraform projects to maintain consistent formatting across the entire codebase.
+
+
+
+
 
 
 
