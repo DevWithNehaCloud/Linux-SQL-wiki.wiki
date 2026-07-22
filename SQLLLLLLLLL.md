@@ -561,6 +561,9 @@ Swiggy_Infrastructure
     └── outputs.tf
 ```
 
+<img width="317" height="397" alt="image" src="https://github.com/user-attachments/assets/fd0b0cf9-fb80-4dfe-9d40-085becffb20b" />
+
+
 ### Directory Purpose
 
 | Directory/File | Purpose |
@@ -867,17 +870,20 @@ Success! The configuration is valid.
 ~~~
 terraform plan
 ~~~
+If everything is good then output should be
+
+Plan: 4 to add, 0 to change, 0 to destroy.
+
+<img width="1506" height="295" alt="image" src="https://github.com/user-attachments/assets/fae6fbbf-13ac-4d78-841c-015504b99847" />
 
 ### 5. Apply
 
 ~~~
 terraform apply
 ~~~
+<img width="1559" height="386" alt="image" src="https://github.com/user-attachments/assets/02188278-0611-4f23-9b2b-e228c4697f01" />
 
 
-If everything is good then output should be
-
-Plan: 4 to add, 0 to change, 0 to destroy.
 
 **Note:-** terraform fmt formats Terraform configuration files only in the current directory, whereas terraform fmt -recursive formats Terraform files in the current directory as well as all nested subdirectories. The recursive option is commonly used in modular Terraform projects to maintain consistent formatting across the entire codebase.
 
@@ -895,6 +901,6 @@ Plan: 4 to add, 0 to change, 0 to destroy.
 
 
 
-<img width="1506" height="295" alt="image" src="https://github.com/user-attachments/assets/fae6fbbf-13ac-4d78-841c-015504b99847" />
 
-<img width="1559" height="386" alt="image" src="https://github.com/user-attachments/assets/02188278-0611-4f23-9b2b-e228c4697f01" />
+
+
