@@ -1,5 +1,52 @@
 # Swiggy Dev Spoke Network Planning
 
+
+# Requirement Analysis
+
+The objective of this activity is to design and deploy a **Spoke Network** in OCI using the **Hub-and-Spoke Architecture Model**. The Hub VCN is already available, and a new Spoke VCN needs to be created to host application workloads in a secure and scalable manner.
+
+| Component | Requirement |
+|------------|-------------|
+| **Architecture** | Implement a Hub-and-Spoke Network Model in OCI |
+| **Existing Setup** | Hub VCN already exists and is managed separately |
+| **New Requirement** | Create a dedicated Spoke VCN for the Dev environment |
+| **VCN Type** | Private application network (Spoke Network) |
+| **Compartment** | `Swiggy-Dev-Network` |
+| **VCN Name** | `spoke-dev-vcn` |
+| **VCN CIDR** | `10.0.1.0/24` |
+| **CIDR Planning Constraint** | CIDR must not overlap with the Hub VCN CIDR |
+| **Reason for CIDR Selection** | Hub VCN already uses `10.0.0.0/24`; therefore, Spoke VCN uses `10.0.1.0/24` to avoid overlapping and routing conflicts |
+| **Subnet Type** | Private Application Subnet |
+| **Subnet Name** | `app-subnet` |
+| **Subnet CIDR** | `10.0.1.0/26` |
+| **Current Capacity Requirement** | Support approximately 60 application instances |
+| **Future Planning** | Reserve IP space for two future subnets (30 IPs and 15–20 IPs respectively) |
+| **Route Table** | Create Route Table but keep Route Rules empty for now |
+| **Gateway Requirement** | No Internet Gateway, NAT Gateway, Service Gateway, or DRG at this stage |
+| **Security Requirement** | Allow SSH (TCP Port 22) for testing and administration |
+| **Ingress Rule** | Source: `0.0.0.0/0`, Protocol: TCP, Port: 22 *(Lab Environment Only)* |
+| **Egress Rule** | Default outbound access |
+| **Tagging Requirement** | Use Defined Tags for governance and cost tracking |
+| **Naming Standard** | Follow meaningful and consistent naming conventions |
+| **Deployment Method** | Terraform Advanced Modular Approach |
+| **Terraform Design** | Reusable Module + Environment-specific Configuration |
+| **Scalability Goal** | Network should support future subnet expansion without redesign |
+
+---
+
+## Expected Outcome
+
+At the end of the implementation, the following OCI resources should be created:
+
+- One Spoke VCN (`spoke-dev-vcn`)
+- One Private Application Subnet (`app-subnet`)
+- One Route Table (without Route Rules)
+- One Security List (with SSH access for testing)
+- Defined Tags for resource governance and cost tracking
+- Modular Terraform code that can be reused across multiple environments
+
+---
+
 ## Objective
 
 Before implementing the Hub-and-Spoke architecture using Terraform, proper network planning was performed to ensure:
