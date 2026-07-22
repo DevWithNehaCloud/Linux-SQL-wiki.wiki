@@ -281,6 +281,9 @@ Provides:
 ```text
 64 IPs
 ```
+<img width="1021" height="622" alt="image" src="https://github.com/user-attachments/assets/c7bbf5ef-99de-427e-8b06-ea8171e4b827" />
+
+
 
 ---
 
@@ -303,6 +306,7 @@ Provides:
 ```text
 32 IPs
 ```
+<img width="1017" height="627" alt="image" src="https://github.com/user-attachments/assets/203ac82a-86b7-4c02-b543-8383ca8539c5" />
 
 ---
 
@@ -351,6 +355,7 @@ Selected:
 ```text
 10.0.1.96/27
 ```
+<img width="1025" height="472" alt="image" src="https://github.com/user-attachments/assets/5bd4af29-feff-41df-8924-bc543c1aa725" />
 
 ---
 
@@ -407,6 +412,86 @@ All Hub and Spoke VCNs are allocated from this address space.
 Where is 10.0.0.0/16 configured?
 
 It is not configured as a resource in OCI. It is part of the network planning and address management strategy. Individual VCN CIDRs such as 10.0.0.0/24 and 10.0.1.0/24 are carved out from the planned enterprise address space 10.0.0.0/16.
+
+
+# Network Planning Methodology
+
+Before implementing any cloud network, it is important to follow a structured planning approach to ensure scalability, security, and efficient resource utilization.
+
+## 1. Gather Requirements and Constraints
+
+- Understand business, application, security, and connectivity requirements.
+- Identify organizational standards, compliance requirements, and existing network dependencies.
+- Determine current and future growth expectations.
+
+## 2. Assess Available IP Address Space
+
+- Review the organization's existing IP addressing strategy.
+- Identify available address ranges for cloud deployment.
+- Ensure sufficient address space is reserved for future workloads and environments.
+
+## 3. Select an Appropriate VCN CIDR Block
+
+- Choose a CIDR range that does not overlap with existing on-premises networks, other cloud environments, or future planned networks.
+- Consider long-term expansion requirements when selecting the CIDR block.
+
+## 4. Design Subnets Using VLSM
+
+**VLSM (Variable Length Subnet Masking)** allows network administrators to create subnets of different sizes based on actual host requirements rather than allocating the same subnet size everywhere.
+
+### Benefits of VLSM
+
+- Optimizes IP address utilization.
+- Reduces IP address wastage.
+- Allows subnet sizing based on workload requirements.
+- Preserves address space for future expansion.
+- Improves overall network scalability.
+
+### Example
+
+| Subnet | Required Hosts | CIDR | Available IPs |
+|----------|---------------|--------|--------------|
+| App Subnet | 60 | /26 | 64 |
+| DB Subnet | 30 | /27 | 32 |
+| Management Subnet | 15 | /28 | 16 |
+
+Instead of allocating equal-sized subnets, VLSM assigns subnet sizes according to actual requirements, resulting in more efficient IP utilization.
+
+## 5. Allocate Subnet CIDRs Strategically
+
+- Assign CIDR ranges to public and private subnets.
+- Keep sufficient unallocated space for future subnet creation.
+- Reserve address space for future applications, environments, and growth.
+
+## 6. Plan Network Components
+
+Design and configure the required networking resources:
+
+- Route Tables
+- Security Lists
+- Network Security Groups (NSGs)
+- Internet Gateway (IGW)
+- NAT Gateway
+- Service Gateway
+- Dynamic Routing Gateway (DRG)
+- Load Balancers (if required)
+
+Define traffic flow and security boundaries between network segments.
+
+## 7. Validate the Network Design
+
+Before implementation, verify that:
+
+- No CIDR overlap exists.
+- IP addresses are efficiently utilized.
+- Routing paths are properly configured.
+- Security controls meet requirements.
+- The design supports scalability and high availability.
+- Future expansion can be accommodated without major redesign.
+
+## Key Objective
+
+A planning-first approach helps create a secure, scalable, and maintainable cloud network architecture. Proper upfront design minimizes future network rework, prevents IP addressing conflicts, optimizes IP address utilization through VLSM, and aligns with enterprise cloud networking best practices.
 
 
 ## Terraform Structure
