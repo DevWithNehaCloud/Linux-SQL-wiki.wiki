@@ -1032,6 +1032,9 @@ locals {
 
 ---
 
+<img width="845" height="595" alt="image" src="https://github.com/user-attachments/assets/6f416e81-416c-4940-a2d9-c06510c16d98" />
+
+
 ## Why Locals?
 
 Without locals, the same tags would need to be defined repeatedly for every resource.
@@ -1066,6 +1069,17 @@ defined_tags = var.defined_tags
 
 ---
 
+<img width="1196" height="567" alt="image" src="https://github.com/user-attachments/assets/e0d69fbb-5836-4616-87fe-4ebcca6698a8" />
+
+<img width="1211" height="585" alt="image" src="https://github.com/user-attachments/assets/52174f46-96df-42af-b45a-855250fa8b4b" />
+
+## Now attaching tag to all 4 resources VCN,RT,SL,Subnet
+
+<img width="1455" height="682" alt="image" src="https://github.com/user-attachments/assets/cb1280a7-4b7d-4b2a-8730-6bde66aec7c3" />
+
+<img width="562" height="396" alt="image" src="https://github.com/user-attachments/assets/10e7f44d-e562-410a-8f69-f3cc2516da97" />
+
+
 ## Module Integration
 
 Tags were passed from the environment layer to the reusable network module.
@@ -1092,6 +1106,11 @@ All network resources were successfully tagged with:
 CloudOps.Environment = Dev
 CloudOps.Project     = Swiggy
 ```
+
+Tags have been successfully attached to all four resources. Below is the screenshot for the VCN. Similar tags can also be verified on the Route Table, Security List, and Subnet resources.
+
+<img width="1587" height="591" alt="image" src="https://github.com/user-attachments/assets/71295d7d-63d9-4de0-b18a-befad131682c" />
+
 
 This enables:
 
