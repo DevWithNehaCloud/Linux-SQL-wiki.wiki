@@ -1156,6 +1156,72 @@ Benefits:
 
 Future environments such as Test, UAT, and Prod can reuse the same tagging framework.
 
+## Code Push to GitHub Repository
+
+After completing the Terraform implementation, the entire project was pushed to the GitHub repository.
+
+Before pushing the code, a `.gitignore` file was created to exclude sensitive files from version control. The following files were ignored:
+
+~~~
+touch .gitignore
+~~~
+
+~~~
+vi .gitignore
+~~~
+copy this
+
+# Terraform State Files
+*.tfstate
+*.tfstate.*
+
+
+
+# Sensitive Provider Configuration
+provider.tf
+
+# Key Information
+privkey.pem
+
+and then press esc:wq!
+
+- `provider.tf`
+- `*.tfstate` and `*.tfstate.*`
+- `privkey.pem`
+
+~~~
+cat .gitignore
+~~~
+
+it will show all the files that you have ignored
+
+then run all the commands
+git init
+git add .
+git status
+git commit -m "Initial commit: Swiggy Infrastructure with Advanced Modular Terraform"
+git branch -M main
+git remote add origin <GitHub-Repository-URL>
+git remote -v
+git push -u origin main
+
+Since the Git credential helper was already configured as `store`, the previously saved GitHub credentials were reused. Therefore, no additional username or Personal Access Token (PAT) was required during the push operation.
+
+~~~
+git config --global credential.helper
+~~~
+
+output should be **store **if the credentials are already stored
+
+Finally, all Terraform modules, environment-specific configurations, and supporting files were successfully pushed to the GitHub repository.
+
+> **Repository:** `https://github.com/DevWithNehaCloud/Swiggy_Infrastructure`
+
+<img width="1192" height="417" alt="image" src="https://github.com/user-attachments/assets/82e02591-e0df-4e66-8ecc-3cd67335ad1e" />
+
+<img width="1226" height="596" alt="image" src="https://github.com/user-attachments/assets/d4590851-5679-429f-895f-68aa5062902d" />
+
+
 
 
 
