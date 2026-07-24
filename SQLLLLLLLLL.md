@@ -613,6 +613,8 @@ variable "network_map" {
 
     route_table_name    = string
     security_list_name  = string
+           ssh_source_1 = string
+           ssh_source_2 = string
 
   }))
 }
@@ -641,6 +643,10 @@ network_map = {
 
     security_list_name = "spoke-dev-security-list"
 
+          ssh_source_1 = "10.0.0.0/24"
+
+          ssh_source_2 = "10.0.1.0/24"
+
   }
 
 }
@@ -667,6 +673,9 @@ module "network_module" {
   route_table_name = each.value.route_table_name
 
   security_list_name = each.value.security_list_name
+        ssh_source_1 = each.value.ssh_source_1
+
+        ssh_source_2 = each.value.ssh_source_2
 
 }
 
@@ -726,6 +735,16 @@ variable "route_table_name" {
 variable "security_list_name" {
   type = string
 }
+
+variable "ssh_source_1" {
+  description = "Hub VCN CIDR"
+  type        = string
+}
+
+variable "ssh_source_2" {
+  description = "Spoke VCN CIDR"
+  type        = string
+}
 ~~~
 ## network_module/main.tf
 ## VCN
@@ -772,17 +791,27 @@ resource "oci_core_security_list" "spoke_sl" {
 
   ingress_security_rules {
 
-    protocol = "6"
+  protocol = "6"
 
-    source = "0.0.0.0/0"
+  source = var.ssh_source_1
 
-    tcp_options {
-
-      min = 22
-      max = 22
-
-    }
+  tcp_options {
+    min = 22
+    max = 22
   }
+}
+
+ingress_security_rules {
+
+  protocol = "6"
+
+  source = var.ssh_source_2
+
+  tcp_options {
+    min = 22
+    max = 22
+  }
+}
 
   egress_security_rules {
 
