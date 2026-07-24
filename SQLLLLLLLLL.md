@@ -613,8 +613,8 @@ variable "network_map" {
 
     route_table_name    = string
     security_list_name  = string
-           ssh_source_1 = string
-           ssh_source_2 = string
+    ssh_source_1 = string
+    ssh_source_2 = string
 
   }))
 }
@@ -643,9 +643,9 @@ network_map = {
 
     security_list_name = "spoke-dev-security-list"
 
-          ssh_source_1 = "10.0.0.0/24"
+    ssh_source_1 = "10.0.0.0/24"
 
-          ssh_source_2 = "10.0.1.0/24"
+    ssh_source_2 = "10.0.1.0/24"
 
   }
 
