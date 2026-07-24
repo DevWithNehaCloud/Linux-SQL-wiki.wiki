@@ -1015,6 +1015,20 @@ Defined Tags were chosen instead of Free-Form Tags because:
 
 ---
 
+## Tag Namespace and Tag Definition Creation
+
+Before implementing tags through Terraform, a Defined Tag Namespace and Tag Definitions were created in OCI Console.
+
+A tag namespace named `CloudOps` was created, followed by the creation of defined tag keys such as `Environment` and `Project`. These tags were later referenced in Terraform and applied consistently across all network resources for governance and cost tracking purposes.
+
+<img width="1917" height="789" alt="image" src="https://github.com/user-attachments/assets/7897054a-7e66-4761-a79d-a316e27ca65d" />
+
+<img width="1316" height="622" alt="image" src="https://github.com/user-attachments/assets/d44f343d-125b-4dfd-9c31-f3e4331cefff" />
+
+<img width="1226" height="607" alt="image" src="https://github.com/user-attachments/assets/031ff558-2d40-4acc-a9c4-c19090c08b11" />
+
+
+
 ## Terraform Tagging Design
 
 A common tagging strategy was implemented using Terraform Locals.
@@ -1031,6 +1045,9 @@ locals {
 ```
 
 ---
+
+**Note:-** No Tag Namespace OCID or Tag Definition OCID was required during the Terraform implementation. Terraform automatically recognized the existing Defined Tag Namespace (CloudOps) and Tag Keys (Environment, Project) in OCI and applied them to the resources using the configured defined_tags block.
+
 
 <img width="845" height="595" alt="image" src="https://github.com/user-attachments/assets/6f416e81-416c-4940-a2d9-c06510c16d98" />
 
