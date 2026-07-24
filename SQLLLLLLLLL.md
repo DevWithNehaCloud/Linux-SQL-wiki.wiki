@@ -936,7 +936,8 @@ terraform apply
 
 <img width="1582" height="671" alt="image" src="https://github.com/user-attachments/assets/2c2ae1c4-caab-4ee1-aa72-9e10a6670ccb" />
 
-<img width="1652" height="710" alt="image" src="https://github.com/user-attachments/assets/2008e5eb-28f7-4f20-a642-a7d12532cd65" />
+<img width="1632" height="739" alt="image" src="https://github.com/user-attachments/assets/96fa7681-9f91-462d-b89a-96bc5049de2b" />
+
 
 
 
