@@ -24,7 +24,7 @@ The objective of this activity is to design and deploy a **Spoke Network** in OC
 | **Route Table** | Create Route Table but keep Route Rules empty for now |
 | **Gateway Requirement** | No Internet Gateway, NAT Gateway, Service Gateway, or DRG at this stage |
 | **Security Requirement** | Allow SSH (TCP Port 22) for testing and administration |
-| Ingress Rule | Allow SSH (TCP 22) only from trusted internal networks: Hub VCN (10.0.0.0/24) and Spoke VCN (10.0.1.0/24) |
+| **Ingress Rule** | Allow SSH (TCP 22) only from trusted internal networks: Hub VCN (10.0.0.0/24) and Spoke VCN (10.0.1.0/24) |
 | **Egress Rule** | Default outbound access |
 | **Tagging Requirement** | Use Defined Tags for governance and cost tracking |
 | **Naming Standard** | Follow meaningful and consistent naming conventions |
