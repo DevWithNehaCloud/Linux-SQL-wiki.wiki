@@ -1169,25 +1169,20 @@ touch .gitignore
 ~~~
 vi .gitignore
 ~~~
-copy this
+copy and paste this
 
+~~~
 # Terraform State Files
 *.tfstate
 *.tfstate.*
-
-
 
 # Sensitive Provider Configuration
 provider.tf
 
 # Key Information
 privkey.pem
-
+~~~
 and then press esc:wq!
-
-- `provider.tf`
-- `*.tfstate` and `*.tfstate.*`
-- `privkey.pem`
 
 ~~~
 cat .gitignore
@@ -1195,15 +1190,35 @@ cat .gitignore
 
 it will show all the files that you have ignored
 
+- `provider.tf`
+- `*.tfstate` and `*.tfstate.*`
+- `privkey.pem`
+
 then run all the commands
+~~~
 git init
+~~~
+~~~
 git add .
+~~~
+~~~
 git status
+~~~
+~~~
 git commit -m "Initial commit: Swiggy Infrastructure with Advanced Modular Terraform"
+~~~
+~~~
 git branch -M main
+~~~
+~~~
 git remote add origin <GitHub-Repository-URL>
+~~~
+~~~
 git remote -v
+~~~
+~~~
 git push -u origin main
+~~~
 
 Since the Git credential helper was already configured as `store`, the previously saved GitHub credentials were reused. Therefore, no additional username or Personal Access Token (PAT) was required during the push operation.
 
@@ -1211,7 +1226,7 @@ Since the Git credential helper was already configured as `store`, the previousl
 git config --global credential.helper
 ~~~
 
-output should be **store **if the credentials are already stored
+output should be **store** if the credentials are already stored
 
 Finally, all Terraform modules, environment-specific configurations, and supporting files were successfully pushed to the GitHub repository.
 
