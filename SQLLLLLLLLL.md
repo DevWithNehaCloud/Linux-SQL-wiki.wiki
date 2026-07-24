@@ -973,6 +973,153 @@ Formats files in the current folder and all subfolders.
 
 > `terraform fmt` formats Terraform configuration files only in the current directory, whereas `terraform fmt -recursive` formats Terraform files in the current directory as well as all nested subdirectories. The recursive option is commonly used in modular Terraform projects to maintain consistent formatting across the entire codebase.
 
+# Tagging Strategy
+
+## Objective
+
+After provisioning the complete Hub-and-Spoke network infrastructure using Terraform Advanced Modular Approach, Defined Tags were implemented to support:
+
+- Cost Tracking
+- Resource Governance
+- Resource Identification
+- Standardized Resource Management
+
+---
+
+## Defined Tag Namespace
+
+Namespace:
+
+```text
+CloudOps
+```
+
+Defined Tags:
+
+| Tag Key | Value |
+|----------|----------|
+| Environment | Dev |
+| Project | Swiggy |
+
+---
+
+## Why Defined Tags?
+
+Defined Tags were chosen instead of Free-Form Tags because:
+
+- Centrally managed and governed
+- Enforces standardization
+- Supports cost tracking and reporting
+- Prevents inconsistent tag values
+- Recommended for enterprise environments
+
+---
+
+## Terraform Tagging Design
+
+A common tagging strategy was implemented using Terraform Locals.
+
+### locals.tf
+
+```hcl
+locals {
+  common_tags = {
+    "CloudOps.Environment" = "Dev"
+    "CloudOps.Project"     = "Swiggy"
+  }
+}
+```
+
+---
+
+## Why Locals?
+
+Without locals, the same tags would need to be defined repeatedly for every resource.
+
+Using locals provides:
+
+- Centralized tag management
+- Reusable configuration
+- Reduced code duplication
+- Easier maintenance
+
+Tags are defined once and reused across all resources.
+
+---
+
+## Resources Tagged
+
+The following OCI resources were tagged:
+
+| Resource |
+|-----------|
+| VCN |
+| Subnet |
+| Route Table |
+| Security List |
+
+Implementation:
+
+```hcl
+defined_tags = var.defined_tags
+```
+
+---
+
+## Module Integration
+
+Tags were passed from the environment layer to the reusable network module.
+
+Flow:
+
+```text
+locals.tf
+    ↓
+network.tf
+    ↓
+network_module
+    ↓
+OCI Resources
+```
+
+---
+
+## Result
+
+All network resources were successfully tagged with:
+
+```text
+CloudOps.Environment = Dev
+CloudOps.Project     = Swiggy
+```
+
+This enables:
+
+- Cost allocation by project
+- Environment-wise resource identification
+- Consistent governance across infrastructure
+- Future scalability for Test, UAT, and Prod environments
+
+# Cost Tracking Strategy
+
+Defined Tags are used to categorize resources for cost analysis.
+
+Current Tags:
+
+```text
+CloudOps.Environment = Dev
+CloudOps.Project     = Swiggy
+```
+
+Benefits:
+
+- Track project-specific spending
+- Filter resources by environment
+- Simplify cost reporting
+- Improve governance and accountability
+
+Future environments such as Test, UAT, and Prod can reuse the same tagging framework.
+
 
 
 
