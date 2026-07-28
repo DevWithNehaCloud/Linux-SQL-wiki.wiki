@@ -32,6 +32,10 @@ Before configuring Terraform, we manually created a dedicated, secure Object Sto
 <!-- 📸 SCREENSHOT PLACEHOLDER 1 -->
 > 🖼️ **[INSERT SCREENSHOT HERE: OCI Console showing swiggy-tf-state-bucket created under Object Storage]**
 
+<img width="1917" height="572" alt="image" src="https://github.com/user-attachments/assets/e23cd5b2-2baa-4ec0-ad9e-0053e042701e" />
+<img width="1591" height="742" alt="image" src="https://github.com/user-attachments/assets/d7dcb41b-e854-4628-9475-63cf80ae2ce5" />
+
+
 ---
 
 ### Step 2: Customer Secret Keys Setup (S3 Compatibility)
@@ -71,6 +75,12 @@ terraform {
 
 🖼️ [INSERT SCREENSHOT HERE: VS Code / Code Editor showing backend.tf and main.tf code]
 
+<img width="1682" height="572" alt="image" src="https://github.com/user-attachments/assets/c35f1e83-5e74-4470-99f9-04d8e032d763" />
+
+<img width="792" height="213" alt="image" src="https://github.com/user-attachments/assets/27b33230-7426-4a62-8830-c029f39c72a8" />
+
+
+
 🧪 Verification & Execution
 To initialize and migrate our local state to OCI Remote Backend, we executed the standard initialization and application workflow:
 
@@ -93,6 +103,12 @@ After running terraform apply, Terraform automatically uploaded the terraform.tf
 State File Path: swiggy-tf-state-bucket/dev/terraform.tfstate
 
 🖼️ [INSERT SCREENSHOT HERE: OCI Object Storage Console showing the 'dev/terraform.tfstate' file inside the bucket]
+
+<img width="1592" height="697" alt="image" src="https://github.com/user-attachments/assets/d64e64b4-3f59-4744-9df3-bd74486a5bcc" />
+
+<img width="1587" height="646" alt="image" src="https://github.com/user-attachments/assets/30468117-1a5d-40f3-b6a8-77f0d67ce540" />
+
+
 
 ### 🔑 Customer Secret Key Navigation & Key Breakdown
 
