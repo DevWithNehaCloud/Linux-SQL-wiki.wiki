@@ -181,5 +181,5 @@ echo "https://$(oci os ns get --query "data" --raw-output).compat.objectstorage.
 
 <img width="1497" height="225" alt="image" src="https://github.com/user-attachments/assets/4ec26ea7-e4a2-40c7-b956-7f7914f72273" />
 
-📑 Next Steps
-Add CI/CD Pipeline via GitHub Actions to fully automate terraform plan and terraform apply on Git push.
+### 📑 Next Steps
+### Add CI/CD Pipeline via GitHub Actions to fully automate terraform plan and terraform apply on Git push.
