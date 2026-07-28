@@ -118,6 +118,9 @@ State File Path: swiggy-tf-state-bucket/dev/terraform.tfstate
 3. Click **Generate Secret Key** $\rightarrow$ Enter Description/Name $\rightarrow$ Click **Generate**
 4. Copy the generated **Secret Key** immediately *(Note: It will only be displayed once!)*
 
+<img width="1961" height="860" alt="image" src="https://github.com/user-attachments/assets/465901fb-10ee-4081-82b2-03362e385fc0" />
+
+
 ---
 
 #### 💡 Access Key vs. Secret Key Overview
