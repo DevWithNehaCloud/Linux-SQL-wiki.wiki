@@ -85,14 +85,23 @@ terraform {
 To initialize and migrate our local state to OCI Remote Backend, we executed the standard initialization and application workflow:
 
 # 1. Export OCI Customer Secret Credentials in local terminal
+~~~
 export AWS_ACCESS_KEY_ID="<YOUR_OCI_ACCESS_KEY>"
+~~~
+
+~~~
 export AWS_SECRET_ACCESS_KEY="<YOUR_OCI_SECRET_KEY>"
+~~~
 
 # 2. Re-initialize Terraform to migrate state backend
+~~~
 terraform init -reconfigure
+~~~
 
 # 3. Apply infrastructure change
+~~~
 terraform apply
+~~~
 
 
 🖼️ [INSERT SCREENSHOT HERE: Terminal output showing successful 'terraform apply' with 1 resource added]
