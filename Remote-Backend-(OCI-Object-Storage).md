@@ -141,11 +141,12 @@ State File Path: swiggy-tf-state-bucket/dev/terraform.tfstate
 
 
 
-🔒 State Locking Concept & Handling
-What is State Locking?
+## 🔒 State Locking Concept & Handling
+### What is State Locking?
+
 State Locking prevents concurrent execution of terraform apply or terraform plan by multiple developers or pipeline runs. If two people modify the same infrastructure simultaneously, the state file can become corrupted.
 
-How State Locking is Handled:
+### How State Locking is Handled:
 When terraform apply starts, Terraform acquires a Lock on the state file.
 
 If another user attempts an apply during this time, Terraform returns an error:
@@ -154,7 +155,7 @@ Error acquiring the state lock.
 
 Once the deployment completes successfully, the lock is automatically released.
 
-What to do during a Stale Lock Issue?
+### What to do during a Stale Lock Issue?
 If an execution crashes unexpectedly (e.g., system failure, network drop), a Stale Lock might remain. To resolve this:
 
 Verify no active deployments are running.
@@ -162,8 +163,9 @@ Verify no active deployments are running.
 Get the LOCK_ID from the error message.
 
 Force unlock the state file:
-
+~~~
 terraform force-unlock <LOCK_ID>
+~~~
 
 Command to get namespace
 
