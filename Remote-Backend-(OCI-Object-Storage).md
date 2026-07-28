@@ -156,7 +156,12 @@ Force unlock the state file:
 
 terraform force-unlock <LOCK_ID>
 
+Command to get namespace
 
+~~~
+oci os ns get
+
+~~~
 
 
 
