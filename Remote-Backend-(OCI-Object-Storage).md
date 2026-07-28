@@ -43,7 +43,7 @@ Since OCI Object Storage supports **S3 Compatible APIs**, we generated **Custome
 
 We configured the `s3` backend block inside our `terraform` configuration, pointing the custom S3 endpoint to our OCI Object Storage region.
 
-```hcl
+```
 terraform {
   required_version = ">= 1.0.0"
 
@@ -66,8 +66,8 @@ terraform {
     force_path_style            = true
   }
 }
-~~~
 
+```
 
 🖼️ [INSERT SCREENSHOT HERE: VS Code / Code Editor showing backend.tf and main.tf code]
 
@@ -94,6 +94,25 @@ State File Path: swiggy-tf-state-bucket/dev/terraform.tfstate
 
 🖼️ [INSERT SCREENSHOT HERE: OCI Object Storage Console showing the 'dev/terraform.tfstate' file inside the bucket]
 
+### 🔑 Customer Secret Key Navigation & Key Breakdown
+
+#### 📌 Navigation Path
+1. Top Right Profile Icon $\rightarrow$ **User Settings** *(or Identity & Security $\rightarrow$ Users $\rightarrow$ Select User)*
+2. Scroll down to **Resources** (bottom left menu) $\rightarrow$ Select **Customer Secret Keys**
+3. Click **Generate Secret Key** $\rightarrow$ Enter Description/Name $\rightarrow$ Click **Generate**
+4. Copy the generated **Secret Key** immediately *(Note: It will only be displayed once!)*
+
+---
+
+#### 💡 Access Key vs. Secret Key Overview
+* **Access Key (Access Key ID):** Acts as the public identifier. It remains visible in the OCI Console under the *Customer Secret Keys* table for reference.
+* **Secret Key:** Acts like a private password for S3 API compatibility, CLI tools, and automation scripts. It is displayed only once upon generation.
+
+> ⚠️ **Security Note:** Blur or obscure sensitive keys before publishing screenshots to public repositories.
+
+
+
+
 🔒 State Locking Concept & Handling
 What is State Locking?
 State Locking prevents concurrent execution of terraform apply or terraform plan by multiple developers or pipeline runs. If two people modify the same infrastructure simultaneously, the state file can become corrupted.
@@ -117,6 +136,10 @@ Get the LOCK_ID from the error message.
 Force unlock the state file:
 
 terraform force-unlock <LOCK_ID>
+
+
+
+
 
 📑 Next Steps
 Add CI/CD Pipeline via GitHub Actions to fully automate terraform plan and terraform apply on Git push.
