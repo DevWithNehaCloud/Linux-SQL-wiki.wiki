@@ -241,11 +241,17 @@ Check your OCI Console under targeted services (Compute Instances, VCNs, Storage
 ```
 
 💡 Troubleshooting & Best Practices Checklist
-✅ Remote State Isolation: Always use a distinct state path (key = "project-name/terraform.tfstate") per repository to prevent accidental state overwrites.
 
-✅ Node Version Warnings: Ensure actions/checkout@v4 and hashicorp/setup-terraform@v3 are used to prevent Node deprecation warnings.
+✅ Remote State Isolation: 
+Always use a distinct state path (key = "project-name/terraform.tfstate") per repository to prevent accidental state overwrites.
 
-✅ Secret Verification: If pipeline fails with Invalid Private Key or Authentication Error, re-check the OCI_KEY_FILE formatting inside GitHub Secrets (ensure headers -----BEGIN RSA PRIVATE KEY----- and -----END RSA PRIVATE KEY----- are included).
+✅ Node Version Warnings: 
+
+Ensure actions/checkout@v4 and hashicorp/setup-terraform@v3 are used to prevent Node deprecation warnings.
+
+✅ Secret Verification:
+
+ If pipeline fails with Invalid Private Key or Authentication Error, re-check the OCI_KEY_FILE formatting inside GitHub Secrets (ensure headers -----BEGIN RSA PRIVATE KEY----- and -----END RSA PRIVATE KEY----- are included).
 
 > ### 📝 Key Takeaways: OCI Authentication Credentials for Terraform & GitHub Actions
 >
