@@ -70,7 +70,7 @@ GitHub Actions requires workflow configuration files to be stored in a specific 
 
 ### Step 1: Directory Structure
 Create the following path in your repository root:
-```text
+```
 .
 ├── .github/
 │   └── workflows/
@@ -80,10 +80,10 @@ Create the following path in your repository root:
 ├── variables.tf
 └── terraform.tfvars
 
-
+```
 Step 2: Configure Terraform Remote Backend (provider.tf)
 Ensure your state file is stored in a remote Object Storage bucket to retain state across runner instances.
-
+~~~
 terraform {
   required_version = ">= 1.3.0"
   required_providers {
@@ -113,10 +113,13 @@ provider "oci" {
   private_key_path = var.private_key_path
   region           = var.region
 }
+~~~
 
+```
 Step 3: Create GitHub Actions Workflow File (.github/workflows/main.yml)
 Create or update .github/workflows/main.yml:
 
+~~~
 name: "OCI Terraform CI/CD Pipeline"
 
 on:
@@ -126,6 +129,11 @@ on:
   pull_request:
     branches:
       - main
+
+# Set working directory globally for your terraform code folder
+defaults:
+  run:
+    working-directory: ./compute/dev   # 👈 Apne dev folder ka exact path yahan dalein
 
 jobs:
   terraform:
@@ -137,7 +145,7 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # 2. Setup OCI Private Key File on Runner
+      # 2. Setup OCI Private API Key File on Runner
       - name: Setup OCI Credentials
         run: |
           mkdir -p ~/.oci
@@ -150,16 +158,22 @@ jobs:
         with:
           terraform_version: "1.6.0"
 
-      # 4. Terraform Init
+      # 4. Terraform Init (Uses Customer Secret Keys for S3 Bucket)
       - name: Terraform Init
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: terraform init
 
       # 5. Terraform Format Check
       - name: Terraform Format
         run: terraform fmt -check
 
-      # 6. Terraform Plan
+      # 6. Terraform Plan (Uses API Keys for OCI Resources)
       - name: Terraform Plan
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: |
           terraform plan \
             -var="tenancy_ocid=${{ secrets.OCI_TENANCY_OCID }}" \
@@ -167,6 +181,22 @@ jobs:
             -var="fingerprint=${{ secrets.OCI_FINGERPRINT }}" \
             -var="region=${{ secrets.OCI_REGION }}" \
             -var="private_key_path=~/.oci/oci_api_key.pem"
+
+      # 7. Terraform Apply
+      - name: Terraform Apply
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        run: |
+          terraform apply -auto-approve \
+            -var="tenancy_ocid=${{ secrets.OCI_TENANCY_OCID }}" \
+            -var="user_ocid=${{ secrets.OCI_USER_OCID }}" \
+            -var="fingerprint=${{ secrets.OCI_FINGERPRINT }}" \
+            -var="region=${{ secrets.OCI_REGION }}" \
+            -var="private_key_path=~/.oci/oci_api_key.pem"
+~~~
+
 
       # 7. Terraform Apply (Runs only on Push to Main branch)
       - name: Terraform Apply
@@ -179,9 +209,10 @@ jobs:
             -var="region=${{ secrets.OCI_REGION }}" \
             -var="private_key_path=~/.oci/oci_api_key.pem"
 
-
+```
 📸 [SCREENSHOT: VS Code / IDE showing file tree with .github/workflows/main.yml]
 
+```
 🧪 Phase 4: Execution & Verification
 Step 1: Commit and Push Changes
 Commit the pipeline code and push to main branch: (if your default branch in github is main)
@@ -190,6 +221,8 @@ git add .
 git commit -m "feat: Add CI/CD pipeline for Swiggy Infrastructure"
 git push origin main
 
+```
+```
 Step 2: Verify Execution in GitHub Actions
 Navigate to your GitHub Repository.
 
@@ -199,11 +232,13 @@ Select the latest workflow run to view step-by-step logs (Checkout, Terraform In
 
 📸 [SCREENSHOT: GitHub Actions Tab -> Green Checkmarks showing successful build and apply steps]
 
-
+```
+```
 Step 3: Verify OCI Console
 Check your OCI Console under targeted services (Compute Instances, VCNs, Storage) to confirm that resources were provisioned automatically.
 
 📸 [SCREENSHOT: OCI Console showing newly created instances/resources]
+```
 
 💡 Troubleshooting & Best Practices Checklist
 ✅ Remote State Isolation: Always use a distinct state path (key = "project-name/terraform.tfstate") per repository to prevent accidental state overwrites.
@@ -211,3 +246,20 @@ Check your OCI Console under targeted services (Compute Instances, VCNs, Storage
 ✅ Node Version Warnings: Ensure actions/checkout@v4 and hashicorp/setup-terraform@v3 are used to prevent Node deprecation warnings.
 
 ✅ Secret Verification: If pipeline fails with Invalid Private Key or Authentication Error, re-check the OCI_KEY_FILE formatting inside GitHub Secrets (ensure headers -----BEGIN RSA PRIVATE KEY----- and -----END RSA PRIVATE KEY----- are included).
+
+> ### 📝 Key Takeaways: OCI Authentication Credentials for Terraform & GitHub Actions
+>
+> When integrating **OCI + Terraform + GitHub Actions**, two distinct sets of credentials are required for two specific functions:
+>
+> 1. **Customer Secret Key (`Access Key` + `Secret Key`)**
+>    * **Purpose:** Enables Terraform to read and write the `terraform.tfstate` file to an **OCI Object Storage Bucket** using the S3-compatible backend protocol.
+>    * **Location in OCI:** `OCI Console` ➔ `User Settings` ➔ `Customer Secret Keys`
+>
+> 2. **API Signing Key (`Private Key .pem` + `Fingerprint`)**
+>    * **Purpose:** Authenticates the **OCI Provider** to provision and manage cloud infrastructure resources (e.g., Compute Virtual Machines, VCNs, Subnets, Gateways).
+>    * **Location in OCI:** `OCI Console` ➔ `User Settings` ➔ `API Keys`
+>
+> ---
+>
+> **💡 Summary:**
+> The **Customer Secret Key** connects and locks your remote state file in the Object Storage Bucket, whereas the **API Signing Key** authorizes Terraform to physically build and modify resources inside your OCI tenancy.
