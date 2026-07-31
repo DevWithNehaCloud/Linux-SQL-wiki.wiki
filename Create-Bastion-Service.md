@@ -277,6 +277,10 @@ Go to Connection > SSH > Auth > Credentials and attach your .ppk file.
 
 Click Open.
 
+<img width="587" height="542" alt="image" src="https://github.com/user-attachments/assets/c74fbc92-6e1a-4ce2-8c05-91862893c6c6" />
+
+<img width="597" height="545" alt="image" src="https://github.com/user-attachments/assets/29001202-f586-443e-950e-f15bb02eccf3" />
+
 Now you are connected to your Private VM without using any Public IP.
 
 
@@ -287,6 +291,11 @@ Now you are connected to your Private VM without using any Public IP.
 Now run some commands  in your private VM
 
 <img width="1207" height="530" alt="image" src="https://github.com/user-attachments/assets/6cffb2d5-0b7c-4193-a7ce-99afde74b2ae" />
+
+to check you private IP of your private vm 
+
+<img width="387" height="51" alt="image" src="https://github.com/user-attachments/assets/f1fd7acd-f3f6-46c0-9726-e10ffaa1bac8" />
+
 
 
 
