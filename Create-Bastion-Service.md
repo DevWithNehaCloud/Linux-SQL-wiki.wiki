@@ -394,6 +394,36 @@ Now adding NAT Gateway in OCI Console
 
 <img width="1597" height="752" alt="image" src="https://github.com/user-attachments/assets/6dc5cfe1-94f8-4bb4-b379-0d50781e8d4d" />
 
+Now install web server
+
+<img width="822" height="361" alt="image" src="https://github.com/user-attachments/assets/b6366d3b-bf29-42c2-9795-8f721e380d2a" />
+
+Now we can see it is successfully installed
+
+<img width="1916" height="972" alt="image" src="https://github.com/user-attachments/assets/90ffb084-c78e-433d-8df6-7f898a515f0b" />
+
+<img width="1917" height="433" alt="image" src="https://github.com/user-attachments/assets/d034443c-f0b3-4eaf-ad37-ac78b4f8885b" />
+
+### Nginx Service Management Commands
+
+~~~
+systemctl start nginx
+~~~
+
+~~~
+systemctl start nginx: Starts the Nginx web server service immediately.
+~~~
+~~~
+systemctl enable nginx
+~~~
+
+
+systemctl enable nginx: Configures the Nginx service to start automatically whenever the server boots up.
+~~~
+systemctl status nginx
+~~~
+systemctl status nginx: Displays the current status of the Nginx service (e.g., active/running or stopped).
+
 
 
 
