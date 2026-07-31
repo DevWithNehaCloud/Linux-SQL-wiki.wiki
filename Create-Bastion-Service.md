@@ -372,8 +372,13 @@ Now adding NAT Gateway in OCI Console
 
 <img width="1917" height="830" alt="image" src="https://github.com/user-attachments/assets/9ac956a9-3454-442e-9af2-e8ee9834f936" />
 
+<img width="1592" height="532" alt="image" src="https://github.com/user-attachments/assets/333dae77-ea6d-42c6-8094-be850e3697e1" />
+
+
 
 3. Now navigate to your Private Subnet and open its associated Route Table.
+
+
 
 4. Click Add Route Rules and enter the following details:
 
@@ -381,7 +386,15 @@ Now adding NAT Gateway in OCI Console
    * Destination CIDR Block: 0.0.0.0/0
    * Target NAT Gateway: Select your NAT Gateway
 
-5. Click Save Changes.
+
+
+5. Click Add Route Rules.
+
+<img width="1911" height="832" alt="image" src="https://github.com/user-attachments/assets/f6372a01-d3a3-4014-8072-81bd7de8c0b6" />
+
+<img width="1597" height="752" alt="image" src="https://github.com/user-attachments/assets/6dc5cfe1-94f8-4bb4-b379-0d50781e8d4d" />
+
+
 
 
 
