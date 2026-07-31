@@ -237,11 +237,11 @@ Host Name: opc@localhost (या opc@127.0.0.1)
 
 Port: 2222
 
-Auth (Credentials): वही अपनी .ppk फ़ाइल अटैच करें।
+Auth (Credentials): attach your .ppk file
 
-Open पर क्लिक कर दें!
+click on Open!
 
-आप सीधे अपने Private Instance के अंदर पहुँच जाएँगी! इसे ट्राई कीजिए।
+Now you will enter to your private VM
 
 <img width="581" height="540" alt="image" src="https://github.com/user-attachments/assets/3fe22177-61ef-47d5-898a-eec795c0659b" />
 
