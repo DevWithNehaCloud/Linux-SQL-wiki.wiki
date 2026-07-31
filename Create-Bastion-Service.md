@@ -328,6 +328,62 @@ To fulfill operational needs without compromising security:
 >
 > *This provided unidirectional outbound internet access strictly for updates, patches, and package installations, while keeping the instance completely invisible to inbound public traffic."*
 
+Now I am trying to install web server on private VM
+
+first trying
+
+~~~
+ping -c 3 google.com
+~~~
+<img width="835" height="298" alt="image" src="https://github.com/user-attachments/assets/b61b7a1a-1cb4-476a-829a-55defb3f757f" />
+
+
+~~~
+yum install nginx -y
+~~~
+
+But its giving an error
+
+<img width="971" height="227" alt="image" src="https://github.com/user-attachments/assets/090e8710-46ed-4670-a031-70b79e10ffd2" />
+
+
+
+### ❌ Failure Explanation (Why `yum install` Failed)
+
+**Error Observed:** 
+The `yum install nginx -y` command timed out or got stuck indefinitely while trying to resolve and connect to the software repository base URLs.
+
+**Root Cause Analysis:**
+1. **Missing Outbound Route:** The Private Subnet's Route Table does not have a route to a **NAT Gateway (`0.0.0.0/0`)**.
+2. **No Direct Internet Access:** Private instances intentionally lack Public IP addresses and Internet Gateways (IGW) for security reasons.
+3. **Outbound Traffic Blocked:** Although SSH Inbound access (Port 22) is established via Bastion Tunnel, the VM cannot initiate outbound HTTP/HTTPS connections to download software packages.
+
+> **Note:** Opening HTTP (Port 80) or HTTPS (Port 443) in the Security List's *Ingress Rules* only allows incoming web traffic to the server. It does **NOT** provide outbound internet capability required for package installation. Outbound repository connections require a **NAT Gateway** attached to the VCN's Private Route Table.
+
+Now adding NAT Gateway in OCI Console
+
+1. Open the OCI Console ➔ Navigate to Networking ➔ Virtual Cloud Networks (VCN).
+
+2. In your VCN, click on Gateways and verify whether a NAT Gateway already exists.
+
+   * If it does not exist, click Create NAT Gateway, provide a name, and create it.
+
+<img width="1661" height="867" alt="image" src="https://github.com/user-attachments/assets/8aaeaf68-de21-4cdd-8a9f-89ab4071e88c" />
+
+<img width="1917" height="830" alt="image" src="https://github.com/user-attachments/assets/9ac956a9-3454-442e-9af2-e8ee9834f936" />
+
+
+3. Now navigate to your Private Subnet and open its associated Route Table.
+
+4. Click Add Route Rules and enter the following details:
+
+   * Target Type: NAT Gateway
+   * Destination CIDR Block: 0.0.0.0/0
+   * Target NAT Gateway: Select your NAT Gateway
+
+5. Click Save Changes.
+
+
 
 
 
