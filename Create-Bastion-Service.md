@@ -144,6 +144,68 @@ Now click on Open
 
 <img width="606" height="542" alt="image" src="https://github.com/user-attachments/assets/c470ad24-dbdc-4b3b-b5c6-e5569ec8ab87" />
 
+Now without error putty screen is open
+
+<img width="807" height="516" alt="image" src="https://github.com/user-attachments/assets/127fd392-0eb5-4ec4-8c3d-15098bb051c6" />
+
+अगला स्टेप (मैजिक देखें):
+इस बार PuTTY की काली विंडो बिना किसी एरर के खुली रहेगी (उसमें कोई टाइपिंग नहीं होगी, बस बैकग्राउंड में टनल चालू रहेगी)।
+
+अब आपको अपनी दूसरी (नया) PuTTY खोलनी है:
+
+Host Name: opc@localhost (या opc@127.0.0.1)
+
+Port: 2222
+
+Auth (Credentials): वही अपनी .ppk फ़ाइल अटैच करें।
+
+Open पर क्लिक कर दें!
+
+आप सीधे अपने Private Instance के अंदर पहुँच जाएँगी! इसे ट्राई कीजिए।
+
+<img width="581" height="540" alt="image" src="https://github.com/user-attachments/assets/3fe22177-61ef-47d5-898a-eec795c0659b" />
+
+after attaching .ppk file by clicking on auth-credentials, 
+
+click on seesion give name and click on save
+
+<img width="602" height="541" alt="image" src="https://github.com/user-attachments/assets/5bd81499-6f4c-49de-b57b-d227a8ac8b60" />
+
+Now click on open
+
+<img width="601" height="542" alt="image" src="https://github.com/user-attachments/assets/9555e4a5-f209-4c45-aa26-36595b1eab14" />
+
+again error then follow these steps
+
+2. PuTTY में IPv4 फोर्स करना (Loopback Conflict)
+कभी-कभी Windows में 127.0.0.1 पर PuTTY IPv6 यूज़ करने की कोशिश करता है, जिससे पोर्ट 2222 से कनेक्शन रिफ्यूज हो जाता है।
+
+इसे फ़िक्स करने के लिए:
+
+दूसरी PuTTY खोलें।
+
+Host Name: opc@127.0.0.1
+
+Port: 2222
+
+बाएँ मेन्यू में Connection > SSH > Tunnels पर जाएँ।
+
+नीचे जो रेडियो बटन होते हैं, उनमें IPv4 वाले रेडियो बटन को सेलेक्ट कर दें (ताकि IPv6 बायपास हो जाए)।
+
+Connection > SSH > Auth > Credentials में अपनी .ppk फ़ाइल अटैच करें।
+
+Open पर क्लिक करें।
+
+Now you are connected with your private vm without any public IP
+
+<img width="821" height="517" alt="image" src="https://github.com/user-attachments/assets/03ea26a2-b5ad-4703-a070-c0f84bdb4600" />
+
+<img width="1656" height="517" alt="image" src="https://github.com/user-attachments/assets/34f6205e-b501-43cd-90f0-408b9a7d56fc" />
+
+
+
+
+
 
 
 
