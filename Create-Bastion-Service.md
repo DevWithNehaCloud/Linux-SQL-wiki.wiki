@@ -59,39 +59,38 @@ Now Session has been created, copy the SSH command
 
 5. Now open putty in your system
 
-1. Session Tab (Host Name और Port):
-PuTTY खोलते ही सबसे पहला पेज Session का दिखेगा।
+1. Session Tab (Host Name and Port):
+   When you open PuTTY, the very first page displayed will be the Session page.
 
-Host Name (or IP address): यहाँ अपनी कॉपी की हुई कमांड में से ocid1.bastion-session... वाला पूरा लम्बा एड्रेस (बिना quotes के) डालें।
+Host Name (or IP address): Here, enter the complete long address starting with ocid1.bastion-session... from the command you copied (without quotes).
 
-Port: 22 रहने दें।
+Port: Keep it as 22.
 
-2. Auth Tab (Private Key .ppk अटैच करें):
-बाएँ साइड मेन्यू में जाएं: Connection > SSH > Auth > Credentials।
+2. Auth Tab (Attach the Private Key .ppk):
+   Go to the left-side menu: Connection > SSH > Auth > Credentials.
 
-Private key file for authentication के सामने Browse बटन पर क्लिक करें।
+Click the Browse button next to Private key file for authentication.
 
-अपनी डाउनलोड की हुई .ppk फ़ाइल सिलेक्ट करें।
+Select your downloaded .ppk file.
 
-3. Tunnels Tab (Port Forwarding सेट करें):
-बाएँ साइड मेन्यू में जाएं: Connection > SSH > Tunnels।
+3. Tunnels Tab (Set Up Port Forwarding):
+   Go to the left-side menu: Connection > SSH > Tunnels.
 
-Source port: यहाँ टाइप करें 2222 (यह आपका लोकल पोर्ट होगा)।
+Source port: Type 2222 here (this will be your local port).
 
-Destination: यहाँ अपने Private VM की IP और Port डालें, जैसे: 10.0.1.x:22 (अपनी VM की असली Private IP डालें)।
+Destination: Enter your Private VM's IP and Port here, for example: 10.0.1.x:22 (enter your VM's actual Private IP).
 
-Add बटन पर क्लिक करें। आपको ऊपर डिब्बे में L2222 10.0.1.x:22 लिखा हुआ दिखने लगेगा।
+Click the Add button. You should see L2222 10.0.1.x:22 displayed in the box above.
 
 4. Connect (Open):
-वापस सबसे ऊपर Session वाले टैब पर आएँ।
+   Go back to the Session tab at the top.
 
-Saved Sessions में नाम दें: oci-bastion-tunnel और Save पर क्लिक कर दें (ताकि अगली बार आपको यह सब दोबारा टाइप न करना पड़े)।
+In Saved Sessions, enter the name: oci-bastion-tunnel and click Save (so that you do not have to type all of this again next time).
 
-अब नीचे Open पर क्लिक करें!
+Now click Open at the bottom!
 
-जैसे ही आप Open करेंगी, एक काली टर्मिनल विंडो खुलेगी। उसे खुला रहने दें (उसे बंद मत करिएगा, वही आपकी टनल है)।
+As soon as you click Open, a black terminal window will open. Keep it open (do not close it, as that is your tunnel).
 
-यह करने के बाद मुझे बताइए, फिर हम बस एक क्लिक में अपने Private Instance के अंदर पहुँच जाएँगे!
 
 <img width="592" height="536" alt="image" src="https://github.com/user-attachments/assets/9329836f-23ae-4957-b395-1ff3b00dba7d" />
 
@@ -117,22 +116,26 @@ this error will come
 
 <img width="1066" height="517" alt="image" src="https://github.com/user-attachments/assets/c18f6934-1ba2-4d2c-b31d-b7a783db1839" />
 
-यह एरर आना बिल्कुल नॉर्मल है, घबराइए मत! इसका मतलब है कि Bastion सर्विस ने सफलतापूर्वक कनेक्ट कर लिया है, लेकिन वो आपको direct shell (कमांड प्रॉम्प्ट) नहीं खोलने दे रही क्योंकि हमने Port Forwarding Session बनाया है।
+This error is completely normal, so don't worry! It means that the Bastion service has connected successfully, but it is not allowing you to open a direct shell (command prompt) because we created a Port Forwarding Session.
 
-OCI Bastion सिर्फ एक टनल (Bridge) की तरह काम करता है, इसलिए यह "direct-tcpip" ही स्वीकार करता है।
+OCI Bastion works only as a tunnel (bridge), so it accepts only "direct-tcpip" connections.
 
-इसे सही करने के लिए PuTTY में सिर्फ 1 छोटा सा सेटिंग्स चेंज करना है:
-PuTTY का Fatal Error वाला पॉप-अप ओके करके बंद कर दें और PuTTY को फिर से खोलें (या अपनी सेव की हुई bastion-tunnel सेशन लोड करें)।
+To fix this, you only need to change one small setting in PuTTY:
 
-बाएँ साइड वाले मेन्यू में जाएँ: Connection > SSH (ध्यान दें: SSH के अंदर नहीं, सीधे SSH वाले मेन नाम पर क्लिक करें)।
+Click OK on the PuTTY Fatal Error pop-up and close it. Then reopen PuTTY (or load your saved bastion-tunnel session).
 
-दाएँ तरफ "Don't start a shell or command at all" नाम का एक चेकबॉक्स दिखेगा। उस पर टिक (Check) कर दें।
+Go to the left-side menu: Connection > SSH (Note: Do not go inside any SSH sub-menu; click directly on the main SSH menu item).
 
-(यह सेटिंग्स PuTTY को बोलती है कि Bastion पर Terminal Shell मत खोलो, सिर्फ टनल चालू रखो!)
+On the right side, you will see a checkbox named "Don't start a shell or command at all".
 
-वापस बाएँ मेन्यू में सबसे ऊपर Session पर जाएँ और Save दबा दें ताकि यह सेटिंग्स सेव हो जाए।
+Check that box.
 
-अब Open पर क्लिक करें!
+(This setting tells PuTTY not to open a terminal shell on the Bastion host and to keep only the tunnel active.)
+
+Now go back to the Session tab at the top of the left menu and click Save so that this setting is saved.
+
+Finally, click Open!
+
 
 <img width="600" height="542" alt="image" src="https://github.com/user-attachments/assets/b31268d9-1194-4175-9a3f-d6ba58fd20e8" />
 
@@ -148,10 +151,12 @@ Now without error putty screen is open
 
 <img width="807" height="516" alt="image" src="https://github.com/user-attachments/assets/127fd392-0eb5-4ec4-8c3d-15098bb051c6" />
 
-अगला स्टेप (मैजिक देखें):
-इस बार PuTTY की काली विंडो बिना किसी एरर के खुली रहेगी (उसमें कोई टाइपिंग नहीं होगी, बस बैकग्राउंड में टनल चालू रहेगी)।
+Next Step:
 
-अब आपको अपनी दूसरी (नया) PuTTY खोलनी है:
+This time, the black PuTTY window will remain open without any errors (you will not be able to type anything in it; it will simply keep the tunnel running in the background).
+
+Now, open a second (new) PuTTY window:
+
 
 Host Name: opc@localhost (या opc@127.0.0.1)
 
@@ -175,28 +180,30 @@ Now click on open
 
 <img width="601" height="542" alt="image" src="https://github.com/user-attachments/assets/9555e4a5-f209-4c45-aa26-36595b1eab14" />
 
-again error then follow these steps
+If you encounter the same error again, follow these steps:
 
-2. PuTTY में IPv4 फोर्स करना (Loopback Conflict)
-कभी-कभी Windows में 127.0.0.1 पर PuTTY IPv6 यूज़ करने की कोशिश करता है, जिससे पोर्ट 2222 से कनेक्शन रिफ्यूज हो जाता है।
+2. Force IPv4 in PuTTY (Loopback Conflict)
 
-इसे फ़िक्स करने के लिए:
+Sometimes, on Windows, PuTTY tries to use IPv6 for 127.0.0.1, which can cause the connection to port 2222 to be refused.
 
-दूसरी PuTTY खोलें।
+To fix this:
+
+Open a second PuTTY window.
 
 Host Name: opc@127.0.0.1
 
 Port: 2222
 
-बाएँ मेन्यू में Connection > SSH > Tunnels पर जाएँ।
+Go to the left-side menu: Connection > SSH > Tunnels.
 
-नीचे जो रेडियो बटन होते हैं, उनमें IPv4 वाले रेडियो बटन को सेलेक्ट कर दें (ताकि IPv6 बायपास हो जाए)।
+At the bottom, you will see radio button options. Select the IPv4 radio button (this will bypass IPv6).
 
-Connection > SSH > Auth > Credentials में अपनी .ppk फ़ाइल अटैच करें।
+Go to Connection > SSH > Auth > Credentials and attach your .ppk file.
 
-Open पर क्लिक करें।
+Click Open.
 
-Now you are connected with your private vm without any public IP
+Now you are connected to your Private VM without using any Public IP.
+
 
 <img width="821" height="517" alt="image" src="https://github.com/user-attachments/assets/03ea26a2-b5ad-4703-a070-c0f84bdb4600" />
 
