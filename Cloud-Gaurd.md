@@ -133,6 +133,91 @@ Once created, all resources within this compartment must comply with the Securit
 
 <img width="1906" height="767" alt="image" src="https://github.com/user-attachments/assets/86eab05f-90af-460c-8faf-6d735acd6a0e" />
 
+<img width="1917" height="751" alt="image" src="https://github.com/user-attachments/assets/4486b3d1-4ae2-402b-b195-2a4d94331dc9" />
+
+<img width="1677" height="812" alt="image" src="https://github.com/user-attachments/assets/37056e8e-a902-48f2-ada7-0b00ee1e3da3" />
+
+## Quick 2-Minute Test
+
+After creating the Security Zone compartment, you can quickly verify that the Security Zone policies are working as expected.
+
+### Steps
+
+1. Navigate to **Storage → Buckets** in the OCI Console.
+2. From the **Compartment** dropdown on the left panel, select your Security Zone compartment (for example, `hub_compute_storage`).
+3. Click **Create Bucket**.
+4. Attempt to configure the bucket with **Public Visibility**.
+5. Click **Create** or **Save**.
+
+### Expected Result
+
+OCI will immediately block the operation and display an error message similar to:
+
+```text
+Security Zone policy disallows public access.
+```
+
+### Why This Happens
+
+The Security Zone enforces strict security policies that prevent resources from being publicly exposed. Since public buckets violate Security Zone rules, OCI rejects the request before the resource can be created.
+
+### Success Criteria
+
+✅ Bucket creation with public visibility is blocked.
+
+✅ Security Zone policy violation error is displayed.
+
+✅ Security Zone is successfully enforcing preventive security controls.
+
+This confirms that your Security Zone configuration is working correctly.
+
+<img width="1923" height="792" alt="image" src="https://github.com/user-attachments/assets/15d4a06d-34d5-4cc7-ad65-2a2d89efab8c" />
+
+Error:-
+"Security Zone Violation: The Object Storage bucket does not use a customer-managed encryption key..."
+
+## What Does This Mean?
+
+Security Zone policies are very strict and enforce Oracle-recommended security best practices.
+
+### Oracle-Managed Keys Not Allowed
+
+By default, OCI encrypts Object Storage data using **Oracle-Managed Encryption Keys**.
+
+### Security Zone Constraint
+
+A Security Zone policy may require that all storage resources use **Customer-Managed Encryption Keys (CMEK)** stored in **OCI Vault (KMS)**.
+
+As a result, if you attempt to create an Object Storage bucket without selecting a Customer-Managed Key, OCI immediately blocks the operation and reports a Security Zone policy violation.
+
+---
+
+## Why Is This a Great Interview Example?
+
+This is a real-world example that demonstrates how Security Zones enforce preventive security controls.
+
+### Interview Question
+
+**"Can you share a practical example or error you encountered while working with Security Zones?"**
+
+### Sample Answer
+
+> "While creating an Object Storage bucket inside a Security Zone compartment, I attempted to use the default encryption settings instead of a Customer-Managed Key from OCI Vault. OCI immediately blocked the request and returned a Security Zone violation error indicating that the bucket must use a customer-managed encryption key. This demonstrated how Security Zones enforce security policies proactively and prevent non-compliant resources from being created."
+
+### Example Error
+
+```text
+Security Zone Violation:
+The Object Storage bucket does not use a customer-managed encryption key.
+```
+
+### Key Learning
+
+- Security Zones are **preventive controls**.
+- They block non-compliant actions before resources are created.
+- They help enforce organizational security and compliance requirements automatically.
+- Users cannot bypass Security Zone policies, even if they have permissions to create resources.
+
 
 
 
