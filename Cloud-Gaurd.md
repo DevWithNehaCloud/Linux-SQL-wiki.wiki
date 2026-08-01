@@ -219,6 +219,180 @@ The Object Storage bucket does not use a customer-managed encryption key.
 - Users cannot bypass Security Zone policies, even if they have permissions to create resources.
 
 
+## Cloud Gaurd Testing
+
+# Testing Cloud Guard in 3 Easy Steps
+
+## Step 1: Create a Security Risk (Intentional Misconfiguration)
+
+To test Cloud Guard, intentionally create a simple security issue that Cloud Guard can detect.
+
+### Steps
+
+1. Navigate to **Storage → Buckets** in the OCI Console.
+2. **Do not select the Security Zone compartment** (for example, `hub_compute_storage`), because Security Zone policies may prevent the bucket from being created or modified.
+3. Select a normal compartment such as:
+   - Root Compartment
+   - Any standard child compartment without Security Zone restrictions
+4. Click **Create Bucket**.
+5. Enter a bucket name (for example, `cg-test-bucket`).
+6. Create the bucket.
+7. Open the bucket and click **Edit Visibility**.
+8. Change the visibility to **Public**.
+9. Save the changes.
+
+At this point, you have intentionally created a security risk that Cloud Guard should detect.
+
+---
+
+<img width="1595" height="567" alt="image" src="https://github.com/user-attachments/assets/a59e8c1e-a8c2-4af0-8d94-a23fa31a4db9" />
+
+<img width="1531" height="727" alt="image" src="https://github.com/user-attachments/assets/489188b1-ec8e-4b58-9641-d304f09d52df" />
+
+<img width="1596" height="651" alt="image" src="https://github.com/user-attachments/assets/43ad3f3c-b992-4b6b-809a-69fc82732411" />
+
+
+## Step 2: Wait for Cloud Guard to Scan
+
+Cloud Guard continuously monitors OCI resources and periodically scans the tenancy for security risks and misconfigurations.
+
+### What to Expect
+
+- Cloud Guard may take several minutes to detect the issue.
+- Detection time can vary depending on the environment and Cloud Guard configuration.
+- In many cases, detection occurs within approximately 10–15 minutes.
+
+Once Cloud Guard identifies the public bucket, it creates a security finding known as a **Problem**.
+
+---
+
+## Step 3: Check the Cloud Guard Dashboard
+
+After waiting for the scan to complete:
+
+1. Search for **Cloud Guard** in the OCI Console.
+2. Open the **Cloud Guard** service.
+3. In the left navigation menu, click **Problems**.
+4. Select the compartment where the bucket was created.
+5. Review the list of detected issues.
+
+### Expected Result
+
+You should see a problem similar to:
+
+```text
+Bucket is Public
+```
+
+## Viewing the Public Bucket Alert in Cloud Guard
+
+If you are unable to see the **"Bucket is publicly accessible"** problem in Cloud Guard, check your filters first.
+
+### Remove the Time Filter
+
+1. Navigate to **Cloud Guard → Problems**.
+2. Under **Applied Filters**, look for a filter similar to:
+
+```text
+Last detected Jul 02, 2026 ...
+```
+
+3. Click the **X** icon next to the filter to remove it.
+
+### Refresh the Page
+
+After removing the filter:
+
+1. Refresh the page.
+2. Wait a few seconds for the problem list to reload.
+
+### Expected Result
+
+You should now be able to see a problem similar to:
+
+```text
+Bucket is publicly accessible
+```
+
+or
+
+```text
+Object Storage bucket is publicly accessible
+```
+
+<img width="1920" height="601" alt="image" src="https://github.com/user-attachments/assets/35ee4f8d-08d5-4144-a929-bd5f668e26d4" />
+
+bucket public visibility error still not showing
+
+<img width="1661" height="722" alt="image" src="https://github.com/user-attachments/assets/358630e1-8489-44d5-bf27-a1e1a828359b" />
+
+
+This indicates that Cloud Guard has successfully detected the public Object Storage bucket and created a security finding.
+
+### Why This Happens
+
+The time filter restricts the displayed problems to a specific detection period. If the public bucket was detected outside that time range, Cloud Guard will not show it until the filter is removed.
+
+### Verification
+
+✅ Public bucket exists.
+
+✅ Cloud Guard has detected the security issue.
+
+✅ Time filter removed.
+
+✅ "Bucket is publicly accessible" problem is visible in the Problems dashboard.
+
+
+
+or
+
+```text
+Object Storage bucket is publicly accessible
+```
+
+The problem severity may be reported as **High** or **Critical**, depending on your Cloud Guard configuration and detector rules.
+
+---
+
+# Bonus: Remediate the Issue Using a Responder Recipe
+
+If a suitable Responder Recipe is configured, Cloud Guard can automatically or manually remediate the issue.
+
+### Steps
+
+1. Open the detected problem from the **Problems** list.
+2. Review the problem details.
+3. Click **Remediate** (or the available remediation action).
+4. Confirm the action when prompted.
+
+### Example Action
+
+```text
+Make Bucket Private
+```
+
+5. Click **Execute Action**.
+
+### Result
+
+Cloud Guard's Responder Recipe changes the bucket visibility back to **Private**, reducing the security risk.
+
+---
+
+# Expected Outcome
+
+✅ Cloud Guard detects the public bucket.
+
+✅ A security problem appears in the Cloud Guard dashboard.
+
+✅ The issue is classified with an appropriate risk level.
+
+✅ A Responder Recipe can remediate the issue by making the bucket private again.
+
+This practical exercise demonstrates Cloud Guard's **Detective and Corrective** capabilities in OCI.
+
+
 
 
 
