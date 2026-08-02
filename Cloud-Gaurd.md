@@ -326,6 +326,9 @@ bucket public visibility error still not showing
 
 <img width="1661" height="722" alt="image" src="https://github.com/user-attachments/assets/358630e1-8489-44d5-bf27-a1e1a828359b" />
 
+Now it is showing it too Iguess more than one hour
+
+<img width="1917" height="796" alt="image" src="https://github.com/user-attachments/assets/1476f84a-f81a-49ca-b78d-572afdfc6c68" />
 
 This indicates that Cloud Guard has successfully detected the public Object Storage bucket and created a security finding.
 
@@ -364,6 +367,15 @@ If a suitable Responder Recipe is configured, Cloud Guard can automatically or m
 1. Open the detected problem from the **Problems** list.
 2. Review the problem details.
 3. Click **Remediate** (or the available remediation action).
+
+<img width="1590" height="577" alt="image" src="https://github.com/user-attachments/assets/a8081dea-384c-4806-aae3-852fccf414bc" />
+
+<img width="1530" height="740" alt="image" src="https://github.com/user-attachments/assets/c1e6eb44-7130-4794-96b4-1942969df340" />
+
+<img width="747" height="267" alt="image" src="https://github.com/user-attachments/assets/06159516-40cf-43c9-8ff6-aa6739dae710" />
+
+
+
 4. Confirm the action when prompted.
 
 ### Example Action
