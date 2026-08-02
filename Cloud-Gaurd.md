@@ -370,10 +370,15 @@ If a suitable Responder Recipe is configured, Cloud Guard can automatically or m
 
 <img width="1590" height="577" alt="image" src="https://github.com/user-attachments/assets/a8081dea-384c-4806-aae3-852fccf414bc" />
 
-<img width="1530" height="740" alt="image" src="https://github.com/user-attachments/assets/c1e6eb44-7130-4794-96b4-1942969df340" />
+Add the policy then click on Remediate
+
+<img width="1532" height="780" alt="image" src="https://github.com/user-attachments/assets/f43d6cc8-58c3-4cf9-b794-f9e73fe15076" />
 
 <img width="747" height="267" alt="image" src="https://github.com/user-attachments/assets/06159516-40cf-43c9-8ff6-aa6739dae710" />
 
+Now you can check that the bucket visibility become private after Remediate
+
+<img width="1597" height="552" alt="image" src="https://github.com/user-attachments/assets/abf274ea-41ed-4870-b832-8461933630a8" />
 
 
 4. Confirm the action when prompted.
