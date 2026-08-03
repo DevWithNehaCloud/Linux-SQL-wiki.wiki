@@ -205,3 +205,27 @@ This means:
 Therefore, if Port 80 is allowed in either the Security List or the NSG, the traffic will be allowed to reach the VM.
 
 In OCI, Security Lists and NSGs follow a union model. Traffic is allowed if it is permitted by either the Security List or the NSG. Therefore, even if a port is not open in the Security List, the traffic can still reach the instance if the NSG allows it.
+
+## Production Best Practice
+
+In production environments, **Security Lists are typically kept minimal** (or nearly empty), and most network access rules are managed through **Network Security Groups (NSGs)**.
+
+### Example
+
+- **Web Server NSG** → Allow Ports **80 (HTTP)** and **443 (HTTPS)**
+- **Application Server NSG** → Allow Port **8080**
+- **Database Server NSG** → Allow Port **1521** only from the **Application Server NSG**
+
+This approach allows different security rules to be applied to individual servers within the same subnet, providing better security, flexibility, and micro-segmentation without creating multiple subnets.
+
+### Benefits
+
+- Granular VM-level security control
+- Better network segmentation
+- Easier rule management
+- Reduced exposure of unnecessary ports
+- No need to create multiple subnets for different server roles
+
+### Interview Note
+
+> In production environments, Security Lists are usually kept minimal, while NSGs are used for fine-grained access control. For example, a Web Server NSG can allow Ports 80 and 443, an Application Server NSG can allow Port 8080, and a Database Server NSG can allow Port 1521 only from the Application Server. This provides VM-level security and micro-segmentation within the same subnet.
