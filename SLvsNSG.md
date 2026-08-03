@@ -118,6 +118,10 @@ Now, start a simple Python web server on the VM for testing purposes.
 sudo python3 -m http.server 80
 ~~~
 
+The command python3 -m http.server 80 starts a lightweight temporary web server using Python. It does not install Apache or Nginx. We use it only for testing purposes to verify that traffic can reach Port 80. If the browser successfully opens the page, it confirms that the network path, NSG, firewall, and port configuration are working correctly.
+
+Even if the NSG and other network configurations are correct, the connection will fail if no application is listening on Port 80. Instead of installing a full web server such as Apache or Nginx just for testing, we use this Python command to quickly start a temporary service that listens on Port 80 and responds to browser requests. This helps us verify connectivity with minimal setup.
+
 (This command will keep the terminal session busy because the web server runs in the foreground. Leave it running while you perform the test.)
 
 <img width="732" height="110" alt="image" src="https://github.com/user-attachments/assets/8e6d6608-5d1f-48cf-9f5a-33e150dd6c73" />
