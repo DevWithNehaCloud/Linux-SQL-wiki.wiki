@@ -20,7 +20,7 @@ Since the Security List is applied at the subnet level, all three VMs inherit th
 
 Now, you want only the Web Server to accept HTTP traffic.
 
-You can create an NSG called **Web-NSG** and allow Port 80 in that NSG, then attach it only to the Web Server.
+You can create an NSG called **Web-NSG** and allow Port 80 in that NSG, then attach it only to the Web Server. Remove the port 80 from the security list of subnet
 
 This way:
 - Web Server → HTTP (Port 80) allowed
@@ -28,6 +28,8 @@ This way:
 - Database Server → HTTP not required
 
 Without NSGs, you might need separate subnets to achieve this level of control. NSGs provide fine-grained security at the VM level while keeping all VMs in the same subnet.
+
+### NOTE:- If Port 80 is allowed in the Security List, all instances in that subnet can receive Port 80 traffic, regardless of their NSG configuration. To allow Port 80 only for the Web Server, I would remove Port 80 from the Security List and allow it only through an NSG attached to the Web Server. This provides instance-level security control.
 
 ### Interview Note
 
