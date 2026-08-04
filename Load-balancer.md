@@ -66,14 +66,14 @@ The Health Check is an automated background process. The Load Balancer periodica
 
 ---
 
-# 🛠️ Step-by-Step Hands-On Implementation Guide
+# 🛠️ Steps
 
 ## Step 1: Provisioning Compute Instances (Web Servers)
 
 1. **Create Web-Server-1:**
    * **Name:** `Web-Server-1`
    * **OS:** Oracle Linux
-   * **Subnet:** Public Subnet
+   * **Subnet:** Private Subnet
    * **Cloud-Init Script (User Data):**
      ```bash
      #!/bin/bash
@@ -87,7 +87,7 @@ The Health Check is an automated background process. The Load Balancer periodica
 2. **Create Web-Server-2:**
    * **Name:** `Web-Server-2`
    * **OS:** Oracle Linux
-   * **Subnet:** Public Subnet
+   * **Subnet:** Private Subnet
    * **Cloud-Init Script (User Data):**
      ```bash
      #!/bin/bash
@@ -221,6 +221,9 @@ Once both web pages are accessible from the browser, your web servers are succes
 
 ---
 
+<img width="1590" height="592" alt="image" src="https://github.com/user-attachments/assets/9337a60d-24a5-413e-b6f7-3e2db341b109" />
+
+
 ## Step 3: Live Verification & Health Check Testing
 
 1. **Verify Round-Robin Traffic Distribution:**
@@ -322,6 +325,23 @@ This means:
 ## Key Learning
 
 Health Checks provide **High Availability (HA)** by continuously monitoring backend servers and ensuring that traffic is sent only to healthy instances. This automatic failover mechanism helps prevent downtime and improves application reliability.
+
+
+### 🏛️ Standard Real-World Architecture (Best Practice)
+
+| Component | Subnet Type | Reason |
+| :--- | :--- | :--- |
+| **Load Balancer** | **Public Subnet** | It needs to receive direct user traffic from the internet on its Public IP. |
+| **Web-Server-1 & 2** | **Private Subnet** | To prevent direct internet access to these servers. They only receive traffic forwarded by the Load Balancer. |
+
+---
+
+### 🛡️ Traffic Flow in a Private Subnet Architecture
+
+1. **User Request:** The client accesses the Public Load Balancer (`Public Subnet`) over the internet.
+2. **Internal Routing:** The Load Balancer forwards the request to the internal **Private IP** of `Web-Server-1` or `Web-Server-2` running inside the **Private Subnet**.
+3. **Security Configuration:** The Security List / NSG of the Private Subnet enforces strict access control:
+   * **Ingress Rule:** Traffic is **only allowed from the Load Balancer's Subnet / IP CIDR range**, NOT from `0.0.0.0/0`.
 
 
 
