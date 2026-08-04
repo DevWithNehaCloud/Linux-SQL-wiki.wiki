@@ -94,6 +94,8 @@ You will see:
 - **OK: 1**
 - **Critical: 1**
 
+<img width="1606" height="787" alt="image" src="https://github.com/user-attachments/assets/1fa2e07e-4dd1-495f-94a2-e27544fcf558" />
+
 This indicates:
 
 - One backend server is healthy.
@@ -128,6 +130,9 @@ You should now see:
 - **OK: 2**
 - **Critical: 0**
 
+<img width="1917" height="762" alt="image" src="https://github.com/user-attachments/assets/0180e34d-65b9-46ae-a34c-005b5a917f38" />
+
+
 This means:
 
 - Both backend servers are healthy.
@@ -153,7 +158,7 @@ Health Checks provide **High Availability (HA)** by continuously monitoring back
 
 
 
-<img width="1606" height="787" alt="image" src="https://github.com/user-attachments/assets/1fa2e07e-4dd1-495f-94a2-e27544fcf558" />
+
 
 
 
