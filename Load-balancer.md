@@ -363,6 +363,33 @@ Health Checks provide **High Availability (HA)** by continuously monitoring back
    * **Ingress Rule:** Traffic is **only allowed from the Load Balancer's Subnet / IP CIDR range**, NOT from `0.0.0.0/0`.
 
 
+## Recommended Production Architecture
+
+- **Load Balancer** → Deployed in a **Public Subnet**
+- **Backend Web Servers** → Deployed in **Private Subnets**
+- **Health Checks** → Performed using the backend servers' **Private IP Addresses**
+- **Backend Communication** → The Load Balancer communicates with backend servers over the private network
+
+### Architecture Flow
+
+```text
+Internet
+    │
+    ▼
+Load Balancer (Public Subnet)
+    │
+    ├── Web-Server-1 (Private Subnet)
+    └── Web-Server-2 (Private Subnet)
+```
+
+### Why is this a Best Practice?
+
+- Backend servers are not directly exposed to the internet.
+- Only the Load Balancer has a public endpoint.
+- Reduces the attack surface and improves security.
+- Backend communication stays within the VCN using private IP addresses.
+- Commonly used in production environments for high availability and secure application access.
+
 
 
 
