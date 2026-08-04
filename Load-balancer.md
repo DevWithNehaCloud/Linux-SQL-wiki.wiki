@@ -1,3 +1,129 @@
+# 🚀 OCI Load Balancer: Architecture, Key Concepts & Hands-On Implementation Guide
+
+## 1. Overview: OCI Load Balancers
+Oracle Cloud Infrastructure (OCI) offers two primary types of load balancers designed to handle different routing layers and traffic requirements:
+
+| Metric / Feature | OCI Load Balancer (LB) | OCI Network Load Balancer (NLB) |
+| :--- | :--- | :--- |
+| **OSI Model Layer** | **Layer 7** (Application Layer) | **Layer 4** (Transport Layer) |
+| **Industry Term** | Application Load Balancer (ALB) | Network Load Balancer (NLB) |
+| **Traffic Handling** | Evaluates HTTP, HTTPS, HTTP/2 headers, cookies, and URLs | Evaluates raw TCP, UDP, ICMP protocols based on IP & Port |
+| **Latency & Features**| Supports SSL Offloading, Cookie Persistence, and Path Routing | Ultra-low latency, non-HTTP high-throughput performance |
+| **Primary Use Cases** | Web Applications, REST APIs, Microservices | Real-time Streaming, Gaming servers, Non-HTTP protocols |
+
+---
+
+## 2. Core Components of OCI Load Balancer
+
+* **Load Balancer Instance:** The front-facing entry point that manages incoming client connections.
+* **Listener:** A process that checks for incoming connection requests on a specified protocol (e.g., HTTP/HTTPS) and port (e.g., Port 80/443).
+* **Backend Set:** A logical entity that contains a collection of backend servers, a Load Balancing Policy, and a Health Check Policy.
+* **Backend:** A Compute Instance assigned to a Backend Set to process incoming application traffic.
+* **Key Difference — Listener vs. Backend Set:**
+  * **Listener:** Acts as the *receiver* inspecting traffic entering from the outside world.
+  * **Backend Set:** Acts as the *distributor* managing internal traffic distribution and continuous instance health monitoring.
+
+---
+
+## 3. Public IP Options: Ephemeral vs. Reserved IP
+
+* **Ephemeral IP Address:**
+  * A temporary public IP allocated dynamically by OCI.
+  * Remains attached while the Load Balancer exists, but gets released back to the OCI pool if the resource is terminated.
+  * **Best For:** Development, testing, and short-term lab environments.
+* **Reserved IP Address:**
+  * A persistent, static public IP address provisioned in your OCI tenancy.
+  * Remains reserved in your account even if the Load Balancer is deleted.
+  * **Best For:** Production environments requiring stable DNS domain mappings.
+
+---
+
+## 4. Load Balancing Policies
+
+1. **Weighted Round Robin (Default & Most Popular):**
+   * **Mechanism:** Distributes incoming requests sequentially across healthy backend instances.
+   * **Best For:** Instances with identical processing capacities. *Industry standard for web servers.*
+2. **IP Hash:**
+   * **Mechanism:** Hashes the client's source IP address to consistently route requests from a specific user to the same backend server.
+   * **Best For:** Maintaining stateful application sessions (e.g., e-commerce shopping carts).
+3. **Least Connections:**
+   * **Mechanism:** Routes new incoming traffic to the backend server handling the fewest active connections.
+   * **Best For:** Workloads with varying request processing times (e.g., heavy file uploads/downloads).
+
+---
+
+## 5. Health Checks & SSL/TLS Management
+
+### Continuous Health Check Policy
+The Health Check is an automated background process. The Load Balancer periodically sends ping probes (e.g., every 10 seconds) to backend instances. If an instance fails to return a `200 OK` HTTP status code, it is marked as **Critical/Unhealthy**, and the Load Balancer automatically diverts traffic away from it.
+
+### SSL / TLS Certificates Overview
+* **Purpose:** Encrypts communication between clients and the Load Balancer (HTTPS on Port 443).
+* **Configuration Steps:**
+  1. Import or generate an SSL Certificate and Private Key in the OCI Console under **Certificates**.
+  2. Update the Load Balancer **Listener** to use Protocol `HTTPS (443)`.
+  3. Attach the uploaded certificate to enable SSL Offloading / Termination.
+
+---
+
+# 🛠️ Step-by-Step Hands-On Implementation Guide
+
+## Step 1: Provisioning Compute Instances (Web Servers)
+
+1. **Create Web-Server-1:**
+   * **Name:** `Web-Server-1`
+   * **OS:** Oracle Linux
+   * **Subnet:** Public Subnet
+   * **Cloud-Init Script (User Data):**
+     ```bash
+     #!/bin/bash
+     sudo dnf install -y httpd
+     sudo systemctl enable --now httpd
+     sudo firewall-cmd --permanent --add-service=http
+     sudo firewall-cmd --reload
+     echo "<h1>Welcome to Web-Server-1</h1>" | sudo tee /var/www/html/index.html
+     ```
+
+2. **Create Web-Server-2:**
+   * **Name:** `Web-Server-2`
+   * **OS:** Oracle Linux
+   * **Subnet:** Public Subnet
+   * **Cloud-Init Script (User Data):**
+     ```bash
+     #!/bin/bash
+     sudo dnf install -y httpd
+     sudo systemctl enable --now httpd
+     sudo firewall-cmd --permanent --add-service=http
+     sudo firewall-cmd --reload
+     echo "<h1>Welcome to Web-Server-2</h1>" | sudo tee /var/www/html/index.html
+     ```
+
+3. **Configure Network Ingress Security Rules:**
+   * Navigate to VCN Security List (`hub-public-security-list`).
+   * Add **Ingress Rule**:
+     * **Source CIDR:** `0.0.0.0/0`
+     * **IP Protocol:** `TCP`
+     * **Destination Port:** `80`
+
+4. **Execute OS Firewall Rules (SSH into both instances):**
+   ```bash
+   sudo systemctl start firewalld
+   sudo firewall-cmd --permanent --add-service=http
+   sudo firewall-cmd --reload
+   sudo iptables -I INPUT 1 -p tcp --dport 80 -j ACCEPT
+   sudo systemctl restart httpd
+
+
+
+
+
+
+
+
+
+
+
+
 1. create 2 VMs in public subnet with paste cloud-init-script option
 
 ### Advanced Options (Auto Web Server Setup via Cloud-Init)
@@ -67,6 +193,44 @@ Once both web pages are accessible from the browser, your web servers are succes
 
 <img width="1597" height="792" alt="image" src="https://github.com/user-attachments/assets/fd17493e-82c5-4327-87d2-70abd666a6bb" />
 
+## Step 2: Creating OCI Load Balancer
+
+1. **OCI Console Navigation:** Go to **Networking** → **Load Balancers** → Click **Create Load Balancer**.
+2. **Type:** Select **Load Balancer** (Layer 7).
+3. **Basic Details:**
+   * **Name:** `Demo-LB`
+   * **Visibility:** Public
+   * **IP Type:** Ephemeral IP
+   * **Shape:** Flexible (Min/Max: 10 Mbps)
+   * **VCN & Subnet:** Select your VCN and Public Subnet.
+4. **Configure Backend Set:**
+   * **Policy:** Weighted Round Robin
+   * **Backends:** Add `Web-Server-1` and `Web-Server-2` (Port `80`).
+   * **Health Check Policy:**
+     * **Protocol:** HTTP
+     * **Port:** 80
+     * **URL Path:** `/`
+     * **Status Code:** 200
+     * **Interval:** 10000 ms (10 seconds)
+   * **Session Persistence:** Disabled
+5. **Configure Listener:**
+   * **Name:** `HTTP-Listener`
+   * **Protocol:** HTTP
+   * **Port:** 80
+6. **Submit:** Keep log defaults and click **Submit**.
+
+---
+
+## Step 3: Live Verification & Health Check Testing
+
+1. **Verify Round-Robin Traffic Distribution:**
+   * Copy the Public IP of the Load Balancer (e.g., `129.158.199.8`).
+   * Open an Incognito Window (`Ctrl+Shift+N`) and navigate to `http://129.158.199.8`.
+   * **First Request:** Displays `Welcome to Web-Server-1`
+   * **Second Request / New Incognito Session:** Displays `Welcome to Web-Server-2`
+   * *Conclusion:* Load balancing algorithm is actively rotating incoming traffic.
+
+ 
 ## 🔥 Live Health Check Failure Demonstration in OCI Load Balancer
 
 The best way to understand how a **Health Check** works is to simulate a backend server failure and observe how the Load Balancer automatically reacts.
@@ -87,7 +251,7 @@ Navigate to:
 
 Refresh the page and wait for the next health check cycle.
 
-Within **10–20 seconds**, the Load Balancer health check will detect that Web-Server-2 is no longer responding.
+Within **10–20 seconds**, the Load Balancer health check will detect that Web-Server-1 is no longer responding.
 
 You will see:
 
@@ -131,6 +295,10 @@ You should now see:
 - **Critical: 0**
 
 <img width="1917" height="762" alt="image" src="https://github.com/user-attachments/assets/0180e34d-65b9-46ae-a34c-005b5a917f38" />
+
+
+The Load Balancer automatically detects recovery (**`OK: 2`**) and resumes normal round-robin distribution.
+
 
 
 This means:
