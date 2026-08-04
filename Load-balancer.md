@@ -73,7 +73,7 @@ The Health Check is an automated background process. The Load Balancer periodica
 1. **Create Web-Server-1:**
    * **Name:** `Web-Server-1`
    * **OS:** Oracle Linux
-   * **Subnet:** Private Subnet
+   * **Subnet:** Private Subnet and give the CIDR range of public subnet where your Load balancer is created ex. 10.0.1.0/24
    * **Cloud-Init Script (User Data):**
      ```bash
      #!/bin/bash
@@ -87,7 +87,7 @@ The Health Check is an automated background process. The Load Balancer periodica
 2. **Create Web-Server-2:**
    * **Name:** `Web-Server-2`
    * **OS:** Oracle Linux
-   * **Subnet:** Private Subnet
+   * **Subnet:** Private Subnet and give the CIDR range of public subnet where your Load balancer is created ex. 10.0.1.0/24
    * **Cloud-Init Script (User Data):**
      ```bash
      #!/bin/bash
