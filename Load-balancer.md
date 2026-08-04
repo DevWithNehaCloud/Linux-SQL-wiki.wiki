@@ -321,6 +321,25 @@ This means:
 6. The backend was automatically added back to the traffic pool.
 
 ---
+what happen if i will stop httpd service from both the instances(backend VMs)
+
+I ran this command in both the servers in putty
+
+~~~
+sudo systemctl stop httpd
+
+~~~
+
+Now checking the load balancer backend health in OCI console
+
+<img width="1602" height="752" alt="image" src="https://github.com/user-attachments/assets/f8058da6-47b4-4e9e-b109-e8bb40e4cf18" />
+
+
+checkin in browser using public IP of load balancer then getting the below error
+
+<img width="1917" height="461" alt="image" src="https://github.com/user-attachments/assets/6239e4f7-ba6d-4844-916f-371a0d649f6c" />
+
+
 
 ## Key Learning
 
