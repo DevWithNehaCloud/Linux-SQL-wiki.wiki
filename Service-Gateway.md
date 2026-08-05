@@ -8,11 +8,17 @@
 <img width="1590" height="692" alt="image" src="https://github.com/user-attachments/assets/b14d54ab-4b77-4a55-aad6-a4c96c93f446" />
 
 Step 2: Create a Service Gateway
+
 1.Go to Networking → Virtual Cloud Networks (VCN) and select your VCN.
+
 2. In the left menu, click Service Gateways.
+
 3. Click Create Service Gateway.
+
 Enter the following details:
+
 Name: my-service-gateway
+
 Services: Select All <Region> Services in Oracle Services Network (or OCI Object Storage).
 4. Click Create Service Gateway to create the gateway.
 
@@ -62,6 +68,12 @@ After creating the Service Gateway, the private instance must know where to send
 Now, verify that the private instance can access Object Storage without using an Internet Gateway or Public IP.
 
 1. Connect to the **Private Instance** using **OCI Bastion Service** or a **Public Jump Host**.
+
+Note:- I have created one private instance and one bastion service not a public jump server.
+
+<img width="1585" height="507" alt="image" src="https://github.com/user-attachments/assets/e0e2a443-6992-4e36-9062-99f99cf3427f" />
+
+<img width="1582" height="520" alt="image" src="https://github.com/user-attachments/assets/1d285645-895a-448d-8b00-5b9f21b494ef" />
 
 ### Create a Bastion Session
 
@@ -131,41 +143,110 @@ You can establish connectivity using an **SSH Port Forwarding Session** without 
 2. The copied command will contain two placeholders:
    - `<privateKey>`
    - `<localPort>`
-3. Open a **Terminal** (Linux/macOS) or **PowerShell** (Windows) on your laptop.
-4. Replace the placeholders as follows:
-   - **`<privateKey>`** → Path to your private SSH key (for example, `~/.ssh/id_rsa`)
-   - **`<localPort>`** → Any available local port (for example, `2222`)
-5. Run the modified command.
 
-**Example:**
 
-```bash
-ssh -i ~/.ssh/id_rsa -N -L 2222:10.0.2.15:22 -p 22 ocid1.bastionsession.oc1.iad...
-```
+### Step 1: Fill the Basic Host Settings
+
+Open **PuTTY**.
+
+In the left menu, click **Session** at the top.
+
+On the right side, enter the following details:
+
+- **Host Name (or IP address):** Enter the Bastion Endpoint Domain/IP (`ocid1.bastionsession...`) copied from the OCI command.
+- **Port:** 22
+- **Connection type:** SSH
+
+### Step 2: Add the Private SSH Key (.ppk file)
+
+In the left menu, click:
+
+**Connection → SSH → Auth → Credentials**
+
+Click the **Browse...** button next to **Private key file for authentication**.
+
+Select your **Private Key** file (.ppk format).
+
+> **Note:** If you have a `.key` or `.pem` file, you must first convert it to `.ppk` using **PuTTYgen**.
+
+### Step 3: Configure Port Forwarding (SSH Tunnel)
+
+In the left menu, click:
+
+**Connection → SSH → Tunnels**
+
+Enter the following details:
+
+- **Source port:** 2222
+- **Destination:** `<Private_Instance_IP>:22` (For example: `10.0.2.15:22`)
+
+Keep the **Local** and **Auto** radio buttons selected.
+
+Make sure to click the **Add** button!
+
+(After clicking, you will see something like `L2222 10.0.x.x:22` appear in the box above.)
+
+### Step 4: Open the Session
+
+In the left menu, go back to **Session** at the top.
+
+In **Saved Sessions**, enter any name (for example, `OCI-Bastion-Tunnel`) and click the **Save** button (so you don't have to configure it again every time).
+
+Click the **Open** button.
+
+If a security alert appears, click **Accept** / **Yes**.
+
 
 > **Note:** After running the command, the terminal window may appear blank or frozen. This is expected and indicates that the SSH tunnel has been established successfully. Keep this terminal window open.
 
----
 
-### Step 3: SSH Login to the Private Instance
 
-1. Open a **new Terminal** or **PowerShell** window on your laptop.
-2. Connect to the private instance through the local SSH tunnel using the following command:
 
-```bash
-ssh -i ~/.ssh/id_rsa -p 2222 opc@127.0.0.1
-```
+
 
 3. You should now be logged in to the **Private Instance**.
+
+### Step 5: Connect to the Private Instance
+
+1. Open a **new PuTTY window**.
+2. Enter the following details:
+
+| Field | Value |
+|---------|---------|
+| **Host Name (or IP address)** | `127.0.0.1` |
+| **Port** | `2222` |
+| **Connection Type** | `SSH` |
+
+3. Navigate to:
+
+   **Connection → SSH → Auth → Credentials**
+
+4. Browse and select the same **.ppk** private key file.
+5. Click **Open**.
+6. When prompted with:
+
+```text
+login as:
+```
+
+Enter:
+
+```text
+opc
+```
+
+7. Press **Enter**.
+
+> You should now be successfully logged in to the **Private Instance** through the OCI Bastion SSH tunnel.
+
+### Verification
+
+After logging in, you can run the `curl` testing command from the private instance to verify Object Storage access through the Service Gateway.
 
 > **Result:** You can now access the private instance securely and run the testing commands from **Step 5**, such as the `curl` command to verify Object Storage access through the Service Gateway.
 
 
 <img width="1642" height="522" alt="image" src="https://github.com/user-attachments/assets/b08b9b4a-cb06-4bda-bdf5-7ba2587f7b5d" />
-
-
-
-
 
 
 2. Verify that the instance does not have direct internet access by running:
@@ -179,11 +260,7 @@ ping google.com
 
 This should fail if there is no Internet Gateway or NAT Gateway configured.
 
-Note:- I have created one private instance and one bastion service.
 
-<img width="1585" height="507" alt="image" src="https://github.com/user-attachments/assets/e0e2a443-6992-4e36-9062-99f99cf3427f" />
-
-<img width="1582" height="520" alt="image" src="https://github.com/user-attachments/assets/1d285645-895a-448d-8b00-5b9f21b494ef" />
 
 
 ### Method A: Using a Pre-Authenticated Request (Easiest)
