@@ -351,3 +351,129 @@ cat sample.txt
 > **Expected Result:** The file downloads successfully even though the instance has no public internet access. The traffic is routed through the **Service Gateway** over OCI's internal backbone network to reach Object Storage.
 
 
+## Steps using OCI CLI
+
+1. create bucket and upload sample.txt file.
+
+<img width="1597" height="702" alt="image" src="https://github.com/user-attachments/assets/91f39afe-a828-435b-8507-03f931eda88f" />
+
+### Copy the Compartment OCID
+
+1. Navigate to **Identity & Security → Compartments**.
+2. Copy the **OCID** of your compartment in which your bucket is created.
+3. Save the OCID in a notepad or text file for later use.
+
+### Step 2: VCN & Private Compute Instance Setup
+
+#### VCN Verification
+
+Ensure that a **Service Gateway** is configured in the VCN and that the **Private Subnet's Route Table** contains a route rule for the Service Gateway:
+
+- **Destination Service:** All Services in the Region
+- **Target:** Service Gateway
+
+#### Create a Private Compute Instance
+
+Create a compute instance (for example, `app-private-instance`) in the **Private Subnet**.
+
+The instance should **not** have a Public IP address assigned.
+
+All these steps we have already done for curl and par
+
+### Step 3: Bastion Tunnel & Instance Access (PuTTY)
+
+#### Create a Bastion Session
+
+Create an **SSH Port Forwarding Session** in the OCI Bastion Service from the OCI Console.
+
+#### PuTTY Window 1 (SSH Tunnel)
+
+- **Host:** Bastion Domain / IP
+- **Port:** 22
+
+Navigate to:
+
+**Connection → SSH**
+
+- Check **"Don't start a shell or command at all"**
+
+Navigate to:
+
+**Connection → SSH → Tunnels**
+
+- **Source Port:** 2222
+- **Destination:** `<Private_Instance_IP>:22`
+- Select **IPv4**
+- Click **Add**
+
+Click **Open** and minimize the window after the connection is established.
+
+#### PuTTY Window 2 (Private Instance Terminal)
+
+- **Host:** `opc@127.0.0.1`
+- **Port:** `2222`
+
+When prompted, log in as:
+
+```text
+opc
+```
+
+### Step 4: Configure OCI CLI & API Key on the Private Instance
+
+Follow the steps below inside **PuTTY Window 2 (Private Instance Terminal)**.
+
+#### Install OCI CLI
+
+```bash
+sudo dnf install -y oraclelinux-developer-release-el8
+sudo dnf install -y python36-oci-cli
+```
+
+#### Run Interactive Configuration
+
+```bash
+oci setup config
+```
+
+Provide the following details when prompted:
+
+- **Location for config:** Press **Enter** (default: `~/.oci/config`)
+- **User OCID:** Copy and paste your **User OCID** from the OCI User Profile
+- **Tenancy OCID:** Copy and paste your **Tenancy OCID** from Tenancy Details
+- **Region:** Enter your region code (for example, `us-ashburn-1` or `ap-mumbai-1`)
+- **Generate new RSA key pair?:** Type **Y** and press **Enter**
+- **Directory for keys:** Press **Enter**
+- **Name for key:** Press **Enter**
+- **Passphrase:** Press **Enter** (leave it blank)
+
+#### Display and Copy the Public Key
+
+```bash
+cat ~/.oci/oci_api_key_public.pem
+```
+
+Copy the entire Public Key displayed in the terminal, from:
+
+```text
+-----BEGIN PUBLIC KEY-----
+```
+
+to
+
+```text
+-----END PUBLIC KEY-----
+```
+
+#### Add the Public Key in OCI Console
+
+1. In the OCI Console, click the **Profile Icon** in the top-right corner and select **User Settings**.
+2. From the left menu, click **API Keys**.
+3. Click **Add API Key**.
+4. Select **Paste Public Key**.
+5. Paste the copied public key and click **Add**.
+
+
+
+
+
