@@ -1,3 +1,29 @@
+## What is a Service Gateway?
+
+A **Service Gateway** is a networking component in **Oracle Cloud Infrastructure (OCI)** that allows resources in your **Private Subnet** (such as a Private Compute Instance) to connect to OCI's public services (such as Object Storage, Autonomous Database, etc.).
+
+The most important thing is that the traffic does **not** go over the Internet. All communication travels securely through Oracle's internal private backbone network.
+
+## Why is a Service Gateway Important?
+
+### Privacy & Security
+
+If a Private Instance needs to read or write data to Object Storage, there is no need to use an Internet Gateway or NAT Gateway. This prevents the data from being exposed to the public internet.
+
+### Free of Cost
+
+There is no additional charge for using a Service Gateway in OCI.
+
+## Practical Overview
+
+In this practical, we will demonstrate how to access a file stored in **OCI Object Storage** from a **Private Instance** using a **Service Gateway**, without using any Public Instance, Internet Gateway, or direct internet connectivity.
+
+The objective is to verify that a Private Instance can securely access an Object Storage bucket through OCI's internal private backbone network. We will use the file uploaded to the bucket and access it from the Private Instance to confirm that the communication is happening through the **Service Gateway** rather than the public internet.
+
+This practical showcases how OCI enables secure and private access to Object Storage resources from a Private Subnet while keeping the instance completely isolated from public internet exposure.
+
+
+
 1. create bucket
 
 <img width="1590" height="407" alt="image" src="https://github.com/user-attachments/assets/9a777b51-9e07-433e-9b97-a9800a72b30e" />
