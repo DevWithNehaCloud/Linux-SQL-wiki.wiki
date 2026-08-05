@@ -349,3 +349,5 @@ cat sample.txt
 
 
 > **Expected Result:** The file downloads successfully even though the instance has no public internet access. The traffic is routed through the **Service Gateway** over OCI's internal backbone network to reach Object Storage.
+
+
