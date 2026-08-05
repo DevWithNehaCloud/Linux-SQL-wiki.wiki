@@ -226,9 +226,25 @@ If a security alert appears, click **Accept** / **Yes**.
 > **Note:** After running the command, the terminal window may appear blank or frozen. This is expected and indicates that the SSH tunnel has been established successfully. Keep this terminal window open.
 
 
+## ⚠️ Troubleshooting: OCI Bastion SSH Tunneling via PuTTY
 
+### 1. Error: Server Refused Main Channel
+* **Error:** `Server refused to open main channel: Administratively prohibited [Only "direct-tcpip" is accepted]`
+* **Cause:** OCI Bastion Port Forwarding only supports background tunneling (`-N` mode) and blocks interactive terminal shells.
+* **Fix:** In PuTTY, go to **Connection** $\rightarrow$ **SSH** $\rightarrow$ Check **"Don't start a shell or command at all"**.
 
+### 2. Error: Missing Destination Port
+* **Error:** `You need to specify a destination address in the form "host.name:port"`
+* **Cause:** Port `:22` was omitted from the Destination IP address.
+* **Fix:** In **Connection** $\rightarrow$ **SSH** $\rightarrow$ **Tunnels**, enter Destination as `<Private_IP>:22` (e.g., `10.0.0.182:22`) and click **Add**.
 
+---
+
+### Quick Connection Workflow
+1. **Start Tunnel (PuTTY Window 1):** Host: `Bastion_Domain` | Port: `22` | Check *Don't start a shell* | Tunnel: `L2222 -> Private_IP:22` | Load `.ppk` key | **Open** *(Keep minimized)*.
+2. **Access Private Instance (PuTTY Window 2):** Host: `127.0.0.1` | Port: `2222` | Load `.ppk` key | **Open** $\rightarrow$ Login as `opc`.
+
+* **IP Version Selection:** In **Connection** $\rightarrow$ **SSH** $\rightarrow$ **Tunnels**, select the **IPv4** radio button before clicking **Add**.
 
 3. You should now be logged in to the **Private Instance**.
 
@@ -288,8 +304,17 @@ This should fail if there is no Internet Gateway or NAT Gateway configured.
 
 
 
+### Generate a Pre-Authenticated Request (PAR)
+
+Before testing the connectivity from the Private Instance, we need a secure way to access the file stored in Object Storage.
+
+For this purpose, we create a **Pre-Authenticated Request (PAR)** for the uploaded file. A PAR generates a unique URL that allows access to a specific Object Storage object without requiring OCI authentication credentials.
+
+In this practical, the PAR URL will be used from the **Private Instance** to download the file and verify that the request reaches Object Storage through the **Service Gateway**. This helps demonstrate that the file can be accessed securely from a Private Subnet without using a Public Instance or direct internet connectivity.
 
 ### Method A: Using a Pre-Authenticated Request (Easiest)
+
+
 
 1. In the OCI Console, navigate to your **Object Storage Bucket**.
 2. Click the **three dots (...)** next to `sample.txt`.
