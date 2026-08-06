@@ -351,7 +351,17 @@ cat sample.txt
 > **Expected Result:** The file downloads successfully even though the instance has no public internet access. The traffic is routed through the **Service Gateway** over OCI's internal backbone network to reach Object Storage.
 
 
-## Steps using OCI CLI
+
+## I verified Service Gateway connectivity in two ways:
+
+## 1. Using curl command
+## 2. Using OCI CLI to access Object Storage from a private instance without any public IP."
+below is using OCI CLI
+
+
+
+
+### Step 4: Configure OCI CLI & API Key on the Private Instance
 
 1. create bucket and upload sample.txt file.
 
@@ -413,67 +423,264 @@ Click **Open** and minimize the window after the connection is established.
 - **Host:** `opc@127.0.0.1`
 - **Port:** `2222`
 
-When prompted, log in as:
 
-```text
-opc
-```
-
-### Step 4: Configure OCI CLI & API Key on the Private Instance
 
 Follow the steps below inside **PuTTY Window 2 (Private Instance Terminal)**.
 
 #### Install OCI CLI
 
+## Service Gateway Access to Object Storage using OCI CLI
+
+In this practical, we accessed an Object Storage bucket from a Private Instance using **two methods**:
+
+1. **PAR (Pre-Authenticated Request) + curl**
+2. **OCI CLI + API Key Authentication** *(This method is covered below)*
+
+> **Note:** In this method, we did **not** use Dynamic Groups, IAM Policies, or Instance Principals. We used **OCI CLI with API Key Authentication**.
+
+---
+
+## Step 3: Verify Internet Connectivity for Private Instance
+
+While installing OCI CLI, we found that the Private Instance did not have internet access.
+
+### Issue Identified
+- The subnet route table was pointing to an **Internet Gateway**.
+- Internet Gateway cannot be used directly by a Private Instance.
+
+### Fix Applied
+- Removed the Internet Gateway route.
+- Created and configured a **NAT Gateway**.
+- Updated the Route Table to send outbound traffic through the NAT Gateway.
+
+### Validation
+
 ```bash
-sudo dnf install -y oraclelinux-developer-release-el8
-sudo dnf install -y python36-oci-cli
+curl -I https://yum.oracle.com
 ```
 
-#### Run Interactive Configuration
-
-```bash
-oci setup config
-```
-
-Provide the following details when prompted:
-
-- **Location for config:** Press **Enter** (default: `~/.oci/config`)
-- **User OCID:** Copy and paste your **User OCID** from the OCI User Profile
-- **Tenancy OCID:** Copy and paste your **Tenancy OCID** from Tenancy Details
-- **Region:** Enter your region code (for example, `us-ashburn-1` or `ap-mumbai-1`)
-- **Generate new RSA key pair?:** Type **Y** and press **Enter**
-- **Directory for keys:** Press **Enter**
-- **Name for key:** Press **Enter**
-- **Passphrase:** Press **Enter** (leave it blank)
-
-#### Display and Copy the Public Key
-
-```bash
-cat ~/.oci/oci_api_key_public.pem
-```
-
-Copy the entire Public Key displayed in the terminal, from:
+Expected Output:
 
 ```text
------BEGIN PUBLIC KEY-----
+HTTP/1.1 200 OK
 ```
 
-to
+<img width="681" height="275" alt="image" src="https://github.com/user-attachments/assets/415fe761-1432-480c-881d-ceed55d0802a" />
+
+---
+
+## Step 4: Install OCI CLI on Private Instance
+
+### Verify Python Installation
+
+```bash
+python3 --version
+```
+
+### Search OCI CLI Package
+
+```bash
+sudo dnf search oci
+```
+
+### Install OCI CLI
+
+```bash
+sudo dnf install -y python39-oci-cli
+```
+
+### Verify Installation
+
+```bash
+oci --version
+```
+
+<img width="520" height="77" alt="image" src="https://github.com/user-attachments/assets/34646ac6-0af0-453d-9746-ffb44092d6b0" />
+
+---
+
+## Step 5: Configure OCI CLI using API Key Authentication
+
+Since Dynamic Groups and IAM Policies were not configured, we used API Key Authentication.
+
+### Create OCI Configuration Directory
+
+```bash
+mkdir -p ~/.oci
+chmod 700 ~/.oci
+```
+
+---
+
+### Create API Key File
+
+Create the PEM file:
+
+```bash
+vi ~/.oci/oci_api_key.pem
+```
+
+Copy and paste the complete content of the downloaded API Key:
 
 ```text
------END PUBLIC KEY-----
+-----BEGIN PRIVATE KEY-----
+...
+-----END PRIVATE KEY-----
 ```
 
-#### Add the Public Key in OCI Console
+Set permissions:
 
-1. In the OCI Console, click the **Profile Icon** in the top-right corner and select **User Settings**.
-2. From the left menu, click **API Keys**.
-3. Click **Add API Key**.
-4. Select **Paste Public Key**.
-5. Paste the copied public key and click **Add**.
+```bash
+chmod 600 ~/.oci/oci_api_key.pem
+```
+
+<img width="816" height="625" alt="image" src="https://github.com/user-attachments/assets/49a58da7-9c90-4d2d-8a0e-42f92037df11" />
+
+---
+
+### Create OCI CLI Config File
+
+```bash
+vi ~/.oci/config
+```
+
+Configuration:
+
+```ini
+[DEFAULT]
+user=<USER_OCID>
+fingerprint=<FINGERPRINT>
+tenancy=<TENANCY_OCID>
+region=us-ashburn-1
+key_file=/home/opc/.oci/oci_api_key.pem
+```
+
+Set permissions:
+
+```bash
+chmod 600 ~/.oci/config
+```
+
+<img width="911" height="242" alt="image" src="https://github.com/user-attachments/assets/de0822be-e231-4ffe-a168-724fef5432ad" />
+
+---
+
+## Step 6: Validate OCI CLI Authentication
+
+Run:
+
+```bash
+oci os ns get
+```
+
+Expected Output:
+
+```json
+{
+  "data": "idmubuehmgd8"
+}
+```
+
+This confirms:
+
+- OCI CLI is configured correctly
+- API Key authentication is working
+- Object Storage service is reachable
+
+<img width="1902" height="150" alt="image" src="https://github.com/user-attachments/assets/dc44bd36-dbbd-4dac-8151-00d8e34a7a86" />
+
+---
+
+## Step 7: Download Object from Object Storage Bucket
+
+Download the sample file:
+
+```bash
+oci os object get \
+-bn demo-service-gw-bucket \
+--name sample.txt \
+--file sample.txt
+```
+
+Expected Output:
+
+```text
+Downloading object [####################################] 100%
+```
+
+<img width="1922" height="151" alt="image" src="https://github.com/user-attachments/assets/95803cd1-1c6f-4be1-90f6-0db10902adb8" />
 
 
+---
+
+## Step 8: Verify Downloaded File
+
+Display file content:
+
+```bash
+cat sample.txt
+```
+
+Output:
+
+```text
+hi this is the demo of accessing the object storage bucket file sample.txt using service gateway
+```
+<img width="967" height="72" alt="image" src="https://github.com/user-attachments/assets/813bc109-9086-4e8d-a619-d48203bee1cb" />
+
+---
+
+## Result
+
+Successfully accessed an Object Storage bucket from a Private OCI Compute Instance using:
+
+- OCI Bastion Service
+- Private IP Connectivity
+- NAT Gateway (for package installation)
+- OCI CLI
+- API Key Authentication
+- Service Gateway
+
+No Public IP was used on the Private Instance.
+
+### Architecture Flow
+
+```text
+Laptop
+   │
+   ▼
+OCI Bastion Service
+   │
+   ▼
+Private Compute Instance
+   │
+   ▼
+OCI CLI (API Key Authentication)
+   │
+   ▼
+Service Gateway
+   │
+   ▼
+Object Storage Bucket
+```
+
+<img width="967" height="72" alt="image" src="https://github.com/user-attachments/assets/5c1516c6-d34c-4c1a-8244-18a6f290fedb" />
+
+
+
+
+
+
+I created an Object Storage bucket and uploaded a sample file. Then I connected to a private OCI compute instance through OCI Bastion Service. From the private instance, I configured OCI CLI and accessed the Object Storage bucket without using any public IP. Using OCI CLI, I downloaded the sample file from the bucket and verified its content. This confirmed that traffic was flowing privately through the OCI Service Gateway to Object Storage.
+
+Interview Point
+Instance Principal Authentication: Requires a Dynamic Group and appropriate IAM Policies. No API Key or configuration file is needed because the instance authenticates itself using its OCI identity.
+API Key Authentication: Does not require a Dynamic Group or IAM Policies for instance authentication. However, it requires an API Signing Key (Private Key) and an OCI CLI configuration file (~/.oci/config) containing the User OCID, Tenancy OCID, Fingerprint, Region, and Key File path.
+
+
+OCI CLI (Oracle Cloud Infrastructure Command Line Interface) is a command-line tool used to manage and automate OCI resources without using the OCI Console. It allows us to perform operations such as managing compute instances, networking, storage, IAM, and other OCI services through commands.
+
+For authentication, OCI CLI supports multiple methods, including Instance Principal Authentication and API Key Authentication. In this practical, I used API Key Authentication, where I configured the OCI CLI using a private key and config file, and then accessed an Object Storage bucket from a private instance through a Service Gateway.
 
 
 
