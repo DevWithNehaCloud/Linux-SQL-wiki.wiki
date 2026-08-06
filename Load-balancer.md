@@ -124,7 +124,7 @@ The Health Check is an automated background process. The Load Balancer periodica
 
 
 
-1. create 2 VMs in public subnet with paste cloud-init-script option
+1. create 2 VMs in private subnet with paste cloud-init-script option
 
 ### Advanced Options (Auto Web Server Setup via Cloud-Init)
 
