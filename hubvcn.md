@@ -336,23 +336,22 @@ Future expansion can include:
 - Consistent Configuration Across Environments
 - Reduced Manual Errors
 - Simplified Network Management
-
+```
 ---
+
 
 # Final Architecture Summary
 
-| Component | Hub VCN | Spoke VCN |
-|------------|----------|----------|
-| Terraform Managed | Yes | Yes |
-| Public Subnet | Yes | No |
-| Private Subnet | Yes | No |
-| Single App Subnet | No | Yes |
-| Public Security List | Yes | No |
-| Private Security List | Yes | No |
-| Security List | No | Yes |
-| Route Table | Yes | Yes |
-| VCN | Yes | Yes |
-
+| Component             | Hub VCN | Spoke VCN |
+|-----------------------|---------|-----------|
+| Terraform Managed     | Yes     | Yes       |
+| Public Subnet         | Yes     | No        |
+| Private Subnet        | Yes     | Yes (Application Subnet) |
+| Public Security List  | Yes     | No        |
+| Private Security List | Yes     | No        |
+| Security List         | No      | Yes       |
+| Route Table           | Yes     | Yes       |
+| VCN                   | Yes     | Yes       |
 ---
 
 ## Conclusion
