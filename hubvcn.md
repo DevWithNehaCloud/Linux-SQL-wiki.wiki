@@ -1,347 +1,360 @@
-# Refactoring Terraform Project – Hub & Spoke Network Architecture
+# OCI Hub-and-Spoke Network Architecture Using Terraform
 
 ## Overview
 
-Initially, the Terraform project was designed to provision only a single Spoke VCN using a common network module.
+This project demonstrates the implementation of a **Hub-and-Spoke Network Architecture in Oracle Cloud Infrastructure (OCI)** using **Terraform**.
 
-### Initial Project Structure
+Initially, only the **Spoke VCN** was provisioned using Terraform, while the Hub VCN was created manually. Later, the architecture was enhanced and standardized by provisioning **both Hub VCN and Spoke VCN through Terraform**, making the deployment fully Infrastructure as Code (IaC).
+
+---
+
+# Initial Architecture
+
+## Hub VCN (Manual Creation)
+
+Initially, the Hub VCN was created manually from the OCI Console.
+
+### Hub VCN Components
+
+- Hub VCN
+- Internet Gateway
+- Route Table
+- Public Subnet
+- Private Subnet
+- Security Lists
+
+### Hub VCN CIDR
 
 ```text
-Swiggy_Infrastructure
-│
-├── dev
-│   ├── network.tf
-│   ├── variables.tf
-│   ├── locals.tf
-│   └── terraform.tfvars
-│
-└── network_module
-    ├── main.tf
-    ├── variables.tf
-    └── outputs.tf
+10.0.0.0/24
 ```
 
-The same module was responsible for provisioning:
-
-- VCN
-- Route Table
-- Security List
-- Subnet
-
-Although this structure worked for a single Spoke VCN deployment, it was not suitable for a complete Hub-and-Spoke network architecture.
-
----
-
-## Why Refactoring Was Required
-
-As the project evolved toward a Hub-and-Spoke topology, separating Hub and Spoke resources into dedicated reusable modules became necessary.
-
-This approach provides:
-
-- Better code organization
-- Improved maintainability
-- Easier troubleshooting
-- Reusability across environments
-- Industry-standard Terraform design
-
----
-
-## New Project Structure
-
-The project was refactored into separate Hub and Spoke modules.
+### Hub Public Subnet
 
 ```text
-Swiggy_Infrastructure
+10.0.0.0/25
+```
+
+### Hub Private Subnet
+
+```text
+10.0.0.128/25
+```
+
+---
+
+## Spoke VCN (Terraform Managed)
+
+The Spoke VCN was initially provisioned using Terraform.
+
+### Spoke Components
+
+- Spoke VCN
+- Route Table
+- Security List
+- Single Subnet
+
+### Spoke VCN CIDR
+
+```text
+10.1.0.0/24
+```
+
+### Spoke Subnet
+
+```text
+10.1.0.0/25
+```
+
+---
+
+# Current Architecture
+
+The environment has now been enhanced so that **both Hub and Spoke networks are managed through Terraform**.
+
+This provides:
+
+- Consistent deployments
+- Version control through GitHub
+- Repeatable infrastructure
+- Easy environment recreation
+- Infrastructure as Code best practices
+
+---
+
+# Hub VCN (Terraform Managed)
+
+The Hub VCN now contains:
+
+## VCN
+
+```text
+Hub VCN
+CIDR: 10.0.0.0/24
+```
+
+---
+
+## Public Subnet
+
+Used for:
+
+- Bastion Host
+- Public-facing services
+- Internet access resources
+
+```text
+CIDR: 10.0.0.0/25
+```
+
+---
+
+## Private Subnet
+
+Used for:
+
+- Application Servers
+- Backend Services
+- Internal Resources
+
+```text
+CIDR: 10.0.0.128/25
+```
+
+---
+
+## Public Security List
+
+Allows:
+
+- SSH (22)
+- HTTP (80)
+- HTTPS (443)
+
+Example:
+
+```text
+Ingress:
+22/TCP
+80/TCP
+443/TCP
+```
+
+---
+
+## Private Security List
+
+Allows only internal communication.
+
+Example:
+
+```text
+Ingress:
+10.0.0.0/24
+10.1.0.0/24
+```
+
+---
+
+## Route Table
+
+Configured for:
+
+- Internet Gateway
+- Local VCN communication
+- Future DRG connectivity
+
+---
+
+# Spoke VCN (Terraform Managed)
+
+The Spoke network is intentionally kept simple.
+
+---
+
+## VCN
+
+```text
+Spoke VCN
+CIDR: 10.1.0.0/24
+```
+
+---
+
+## Single Application Subnet
+
+Used for application workloads.
+
+```text
+CIDR: 10.1.0.0/25
+```
+
+---
+
+## Security List
+
+Configured for application traffic.
+
+Example:
+
+```text
+SSH (22)
+HTTP (80)
+HTTPS (443)
+```
+
+---
+
+## Route Table
+
+Used for:
+
+- Local routing
+- Future Hub communication through DRG
+
+---
+
+# Why Hub Has Two Subnets and Spoke Has One Subnet
+
+## Hub VCN
+
+The Hub acts as the central network.
+
+Therefore it requires:
+
+- Public Subnet
+- Private Subnet
+- Public Security List
+- Private Security List
+
+This allows separation of public-facing and internal resources.
+
+---
+
+## Spoke VCN
+
+The Spoke is designed to host application workloads.
+
+To keep the design simple and cost-effective:
+
+- One Security List
+- One Subnet
+
+were sufficient for current requirements.
+
+Additional subnets can be added later as the environment grows.
+
+---
+
+# Terraform Project Structure
+
+```text
+terraform/
 │
-├── dev
-│   ├── network.tf
-│   ├── variables.tf
-│   ├── locals.tf
-│   └── terraform.tfvars
+├── network.tf
+├── variables.tf
+├── outputs.tf
+├── terraform.tfvars
 │
-└── modules
+└── modules/
     │
-    ├── hub_network_module
+    ├── hub_network_module/
+    │   │
     │   ├── vcn.tf
+    │   ├── internet_gateway.tf
+    │   ├── route_table.tf
     │   ├── public_subnet.tf
     │   ├── private_subnet.tf
-    │   ├── route_table.tf
     │   ├── public_security_list.tf
     │   ├── private_security_list.tf
     │   ├── variables.tf
     │   └── outputs.tf
     │
-    └── spoke_network_module
+    └── spoke_network_module/
+        │
         ├── vcn.tf
-        ├── subnet.tf
         ├── route_table.tf
+        ├── subnet.tf
         ├── security_list.tf
         ├── variables.tf
         └── outputs.tf
 ```
 
 ---
+The Hub Network Module is designed as the central network layer of the architecture.
+The Spoke Network Module is designed to host application workloads.
+# Architecture Difference
 
-## Hub Network Module
+## Hub VCN
 
-A dedicated Hub Network module was created to provision Hub-specific resources.
+The Hub VCN contains:
 
-### Resources Managed
-
-- Hub VCN
 - Public Subnet
 - Private Subnet
-- Route Table
 - Public Security List
 - Private Security List
 
-### Hub Network CIDR Plan
+Reason:
 
-| Resource | CIDR |
-|-----------|-----------|
-| Hub VCN | 10.0.0.0/24 |
-| Public Subnet | 10.0.0.0/25 |
-| Private Subnet | 10.0.0.128/25 |
+The Hub acts as a centralized networking layer and may host:
 
----
-
-## Spoke Network Module
-
-The existing Spoke module was retained and continues to provision:
-
-- Spoke VCN
-- Application Subnet
-- Route Table
-- Security List
-
-### Spoke Network CIDR Plan
-
-| Resource | CIDR |
-|-----------|-----------|
-| Spoke VCN | 10.0.1.0/24 |
-| App Subnet | 10.0.1.0/26 |
+- Bastion Hosts
+- Shared Services
+- Future DRG Connectivity
+- Internet-facing Resources
 
 ---
 
-## Security List Segregation
+## Spoke VCN
 
-To improve security and follow enterprise networking practices, separate Security Lists were created for Hub Public and Private Subnets.
+The Spoke VCN contains:
 
-### Public Security List
+- Single Application Subnet
+- Single Security List
 
-Allowed:
+Reason:
 
-- SSH (22)
-- HTTP (80)
-- HTTPS (443)
+The Spoke is intended only for application workloads and currently does not require subnet segregation.
 
-### Private Security List
+This keeps the design simple and easy to manage.
 
-Allowed:
+Future expansion can include:
 
-- SSH access only from internal network ranges
+- Additional Private Subnets
+- NSGs
+- Load Balancers
+- Application Tiers
+```
 
-This separation provides better security control and future scalability.
+# Benefits of Terraform-Based Hub-and-Spoke Design
+
+- Infrastructure as Code (IaC)
+- Version Controlled via GitHub
+- Reusable Modules
+- Faster Deployment
+- Easy Disaster Recovery
+- Consistent Configuration Across Environments
+- Reduced Manual Errors
+- Simplified Network Management
 
 ---
 
-## Environment Layer
-
-The environment layer remains independent of the module layer.
-
-Current Environment:
-
-```text
-dev
-```
-
-Future environments can be added easily:
-
-```text
-dev
-test
-uat
-prod
-```
-
-without modifying reusable modules.
-
----
-
-## Hub Network Deployment
-
-A separate Hub Network module was introduced and integrated into the environment layer.
-
-Example module call:
-
-```hcl
-module "hub_network" {
-
-  source = "../modules/hub_network_module"
-
-  compartment_id = var.hub_compartment_id
-
-  vcn_name = "hub-vcn"
-
-  vcn_cidr = "10.0.0.0/24"
-
-  public_subnet_name = "hub-public-subnet"
-
-  public_subnet_cidr = "10.0.0.0/25"
-
-  private_subnet_name = "hub-private-subnet"
-
-  private_subnet_cidr = "10.0.0.128/25"
-
-  route_table_name = "hub-route-table"
-
-  security_list_name = "hub-security-list"
-
-  defined_tags = local.common_tags
-}
-```
-
----
-
-## Terraform Validation
-
-After refactoring the codebase:
-
-```bash
-terraform init
-terraform validate
-terraform plan
-```
-
-Terraform successfully validated the configuration and detected only the newly introduced Hub resources.
-
-Validation Result:
-
-```text
-Success! The configuration is valid.
-```
-
-Plan Result:
-
-```text
-Plan: 5 to add, 0 to change, 0 to destroy.
-```
-
-This confirms:
-
-- Existing Spoke resources remain untouched.
-- Hub resources are managed independently.
-- Module separation is working correctly.
-- No existing infrastructure was modified.
-
----
-
-## Benefits Achieved
-
-### Reusability
-
-Both Hub and Spoke modules can be reused across multiple environments.
-
-### Scalability
-
-Additional Spoke VCNs can be added without changing module logic.
-
-### Maintainability
-
-Hub and Spoke resources are isolated into dedicated modules.
-
-### Enterprise Design
-
-The project now follows a production-style Terraform architecture:
-
-- Environment Layer
-- Reusable Modules Layer
-- Hub-and-Spoke Network Design
-
----
-
-## GitHub Repository Update
-
-After successful refactoring and validation, the updated Terraform codebase was committed and pushed to GitHub.
-
-### Git Commands Used
-
-```bash
-git add .
-git commit -m "Refactored project into Hub and Spoke reusable Terraform modules"
-git push origin main
-```
-
----
-
-## Git Ignore Configuration
-
-To prevent sensitive and unnecessary files from being uploaded to GitHub, a `.gitignore` file was configured.
-
-### Ignored Files
-
-```text
-*.tfstate
-*.tfstate.*
-provider.tf
-privkey.pem
-```
-
-### Purpose
-
-- Terraform state files remain local.
-- OCI credentials remain secure.
-- Private key files are excluded from version control.
-- Repository remains clean and production-ready.
-
----
-
-## Git Credential Verification
-
-Before pushing the code, Git credential storage was verified.
-
-```bash
-git config --global credential.helper
-```
-
-Output:
-
-```text
-store
-```
-
-Since credentials were already stored locally, GitHub did not prompt again for username or Personal Access Token during the push operation.
-
----
-
-## GitHub Repository
-
-The complete Terraform Hub-and-Spoke infrastructure codebase has been successfully pushed to the GitHub repository.
-
-Repository Structure:
-
-```text
-Swiggy_Infrastructure
-│
-├── dev
-└── modules
-    ├── hub_network_module
-    └── spoke_network_module
-```
+# Final Architecture Summary
+
+| Component | Hub VCN | Spoke VCN |
+|------------|----------|----------|
+| Terraform Managed | Yes | Yes |
+| Public Subnet | Yes | No |
+| Private Subnet | Yes | No |
+| Single App Subnet | No | Yes |
+| Public Security List | Yes | No |
+| Private Security List | Yes | No |
+| Security List | No | Yes |
+| Route Table | Yes | Yes |
+| VCN | Yes | Yes |
 
 ---
 
 ## Conclusion
 
-The Terraform project was successfully transformed from a single-network deployment model into a modular Hub-and-Spoke architecture.
-
-The new structure is:
-
-- Modular
-- Reusable
-- Scalable
-- Maintainable
-- GitHub Version Controlled
-- Industry Aligned
-
-This implementation follows Infrastructure as Code (IaC) best practices and provides a solid foundation for future expansion of Hub-and-Spoke networking environments.
+The environment evolved from a partially automated deployment where only the Spoke VCN was managed through Terraform to a fully automated Hub-and-Spoke architecture. Both Hub and Spoke networks are now provisioned and maintained through Terraform modules, providing a scalable, repeatable, and production-ready OCI networking foundation.
