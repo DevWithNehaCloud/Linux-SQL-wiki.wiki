@@ -1591,6 +1591,227 @@ OCI ↔ On-Prem Connectivity Established
 
 
 
+# OCI Site-to-Site VPN - Interview Notes
+
+## 1. What is BGP?
+
+**BGP (Border Gateway Protocol)** is a dynamic routing protocol used to automatically exchange routes between OCI and the on-premises network.
+
+Instead of manually adding routes, BGP learns and advertises routes dynamically, making it the preferred option for production environments.
+
+**Interview Answer:**
+
+> BGP is a dynamic routing protocol that automatically exchanges network routes between OCI DRG and the customer network. It eliminates manual route management and provides better scalability and failover capabilities.
+
+---
+
+## 2. What is ASN?
+
+**ASN (Autonomous System Number)** is a unique identifier used by BGP routers.
+
+During BGP peering, each router identifies itself using its ASN.
+
+Example:
+
+```text
+OCI DRG ASN      : 31898
+Customer ASN     : 65001
+```
+
+**Interview Answer:**
+
+> ASN is a unique number assigned to a routing domain. In BGP, routers use ASN values to identify themselves and establish routing relationships with neighboring routers.
+
+---
+
+# IPSec VPN Routing Types
+
+OCI Site-to-Site VPN supports three routing options.
+
+---
+
+## 1. BGP Dynamic Routing
+
+### Description
+
+Routes are automatically exchanged between OCI and the customer network using BGP.
+
+No need to manually update routes when new networks are added.
+
+### Advantages
+
+- Automatic route learning
+- Better scalability
+- Faster failover
+- Recommended for production environments
+
+### Interview Answer
+
+> BGP Dynamic Routing is the most commonly used routing method in production. Routes are exchanged automatically between OCI DRG and the customer router using BGP, reducing manual administration and improving scalability.
+
+---
+
+## 2. Static Routing
+
+### Description
+
+Routes are manually configured on both OCI and the customer firewall/router.
+
+No route exchange occurs automatically.
+
+### Advantages
+
+- Simple configuration
+- Suitable for small environments
+
+### Limitations
+
+- Manual route maintenance
+- Difficult to scale
+
+### Interview Answer
+
+> In Static Routing, routes are manually configured on both sides of the VPN connection. It is suitable for small environments but becomes difficult to manage as the network grows.
+
+---
+
+## 3. Policy-Based Routing
+
+### Description
+
+Traffic is routed based on predefined encryption policies.
+
+The firewall defines which source and destination networks should be encrypted and sent through the VPN tunnel.
+
+### Usage
+
+Typically used with older VPN devices that do not support route-based VPNs or BGP.
+
+### Limitations
+
+- Less flexible
+- More complex to manage
+- Not preferred for modern deployments
+
+### Interview Answer
+
+> Policy-Based Routing uses encryption policies to determine which traffic should traverse the VPN tunnel. It is mainly used with legacy VPN devices and is generally less flexible than route-based VPN solutions.
+
+---
+
+# Why Are Two IPSec Tunnels Created?
+
+OCI automatically creates:
+
+```text
+Tunnel 1
+Tunnel 2
+```
+
+for redundancy and high availability.
+
+If one tunnel fails, traffic can continue through the second tunnel.
+
+### Interview Answer
+
+> OCI creates two IPSec tunnels by default to provide redundancy and high availability. If one tunnel goes down, the second tunnel can continue carrying traffic with minimal disruption.
+
+---
+
+# What Information Is Shared with the Network Team?
+
+After creating the VPN, OCI generates a CPE Configuration Helper document.
+
+It contains:
+
+```text
+Oracle VPN Public IPs
+Pre-Shared Keys (PSK)
+Oracle ASN
+Customer ASN
+Tunnel Interface IPs
+IKE Version
+Encryption Parameters
+```
+
+### Interview Answer
+
+> After creating the IPSec VPN, I generate the CPE Configuration Helper document and share it with the Network Team. They use the provided VPN, BGP, and security parameters to configure the on-premises firewall.
+
+---
+
+# What Is a Pre-Shared Key (PSK)?
+
+PSK is the secret key used by both VPN endpoints for authentication.
+
+Example:
+
+```text
+MyVPN@12345
+```
+
+The same key must be configured on OCI and the customer firewall.
+
+### Interview Answer
+
+> A Pre-Shared Key is used to authenticate VPN peers during tunnel establishment. Both OCI and the customer firewall must use the same PSK; otherwise, the tunnel will not come up.
+
+---
+
+# What Is IKEv2?
+
+IKE (Internet Key Exchange) is the protocol used to establish and negotiate IPSec VPN tunnels.
+
+OCI commonly uses:
+
+```text
+IKEv2
+```
+
+### Advantages
+
+- More secure
+- Better performance
+- Improved stability
+
+### Interview Answer
+
+> IKEv2 is used to negotiate and establish secure IPSec tunnels between OCI and customer VPN devices. It provides better security and reliability compared to earlier versions.
+
+---
+
+# Quick Interview Summary
+
+```text
+DRG
+ ↓
+Attach VCN
+ ↓
+Create CPE
+ ↓
+Create IPSec VPN
+ ↓
+Choose BGP Dynamic Routing
+ ↓
+Configure ASN and Tunnel IPs
+ ↓
+OCI Creates Two Tunnels
+ ↓
+Generate CPE Configuration Helper
+ ↓
+Share with Network Team
+ ↓
+Firewall Configuration
+ ↓
+IPSec UP
+ ↓
+BGP UP
+ ↓
+OCI ↔ On-Prem Connectivity Established
+```
+
+
+
 
 
 
