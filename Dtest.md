@@ -542,7 +542,7 @@ Missing TCP egress rule in the Security List.
 
 Added the required TCP egress rule and re-tested connectivity.
 
-📸 Screenshot:
+
 - Network Path Analyzer Result
 - Security List Update
 
@@ -579,7 +579,7 @@ Successfully connected using:
 ssh -i newprivatekey.pem opc@10.0.1.30
 ```
 
-📸 Screenshot:
+
 - Successful SSH Login
 
 ---
