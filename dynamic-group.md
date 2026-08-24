@@ -101,3 +101,12 @@ Object Storage
 Access Denied ❌
 
 
+Option 3: Professional & Concise
+
+Conclusion
+
+Successfully validated policy-based access control:
+
+With IAM Policy: Granted Object Storage access. ✅
+
+Without IAM Policy: Denied Object Storage access. ❌
