@@ -476,7 +476,7 @@ after deleting the policy getting the below error
 <img width="1915" height="371" alt="image" src="https://github.com/user-attachments/assets/90ba519e-271e-4208-92bf-c24980f983b6" />
 
 
-
+```
 Compute Instance
        ↓
 Instance Principal
@@ -488,7 +488,7 @@ IAM Policy ❌ Removed
 Object Storage
        ↓
 Access Denied ❌
-
+```
 
 Option 3: Professional & Concise
 
