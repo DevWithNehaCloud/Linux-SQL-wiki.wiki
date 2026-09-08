@@ -81,6 +81,22 @@ Run Now or Schedule Later
 
 <img width="1682" height="737" alt="image" src="https://github.com/user-attachments/assets/c4ab4745-503d-4a15-a4c2-093f0980810e" />
 
+<img width="1910" height="641" alt="image" src="https://github.com/user-attachments/assets/62276a02-6b7a-4fc6-ba1a-13807b10939f" />
 
+<img width="272" height="99" alt="image" src="https://github.com/user-attachments/assets/12e3d13d-70c0-49d5-bff3-2edb9914f111" />
+
+<img width="1917" height="517" alt="image" src="https://github.com/user-attachments/assets/207a936b-5839-4af3-8e4e-2923c0cdc073" />
+
+Step 10: Monitor Work Requests
+
+OSMH → Jobs → Work Requests
+
+Verify:
+
+Accepted
+In Progress
+Succeeded
+
+<img width="1917" height="711" alt="image" src="https://github.com/user-attachments/assets/8ace4a37-569a-4789-98f2-b6f6abbbaafa" />
 
 
