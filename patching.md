@@ -124,11 +124,13 @@ Verify that the updates are installed.
 
 ---
 
+## create instances
+
+<img width="1697" height="450" alt="image" src="https://github.com/user-attachments/assets/a3144022-9fe2-4bb3-95e7-81d9c1fec231" />
 
 
 
-
-create dynamic group
+## create dynamic group
 
 <img width="1917" height="606" alt="image" src="https://github.com/user-attachments/assets/d55698a0-d8e3-455f-8bc5-5ba5eb1fea61" />
 
@@ -136,13 +138,13 @@ create dynamic group
 
 give the compartment OCID(in which your VM's are) and click on create
 
-create policy
+## create policy
 
 <img width="1917" height="546" alt="image" src="https://github.com/user-attachments/assets/71e05b7b-2df2-4432-a187-e7dcac7df4ce" />
 
 <img width="1661" height="557" alt="image" src="https://github.com/user-attachments/assets/17e62422-8a57-40bd-9141-43c5cc4ad46e" />
 
-first create profile
+## first create profile
 
 <img width="1924" height="762" alt="image" src="https://github.com/user-attachments/assets/8adcc26d-f436-443d-aeef-c92b7cb2da6b" />
 
@@ -153,7 +155,7 @@ first create profile
 <img width="1537" height="710" alt="image" src="https://github.com/user-attachments/assets/12dcd238-ab44-4385-9276-4aaa6979a4a8" />
 
 
-Step 4: Enable Oracle Cloud Agent Plugins
+## Enable Oracle Cloud Agent Plugins
 
 Instance → Oracle Cloud Agent
 
@@ -204,7 +206,7 @@ Select:
 Update Type = Security Updates
 Target = Dev Group
 
-Run Now or Schedule Later
+## Run Now or Schedule Later
 
 <img width="1682" height="737" alt="image" src="https://github.com/user-attachments/assets/c4ab4745-503d-4a15-a4c2-093f0980810e" />
 
@@ -228,7 +230,7 @@ Succeeded
 
 <img width="1692" height="715" alt="image" src="https://github.com/user-attachments/assets/8d746844-f263-4326-b2ef-df891c3e1a93" />
 
-Step 11: Validate
+##  Validate
 
 ## login on Instance :
 
