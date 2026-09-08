@@ -1,7 +1,134 @@
 
+
+### Suggested Setup
+
+| Instance | Purpose |
+| :--- | :--- |
+| `ol-dev-1` | Dev Group |
+| `ol-dev-2` | Dev Group |
+| `ol-test-1` | Test Group |
+
+With this setup, you can:
+* Onboard multiple instances
+* Test grouping functionality
+* Create separate Dev and Test groups
+* Run group-level patch jobs
+* Verify Work Requests
+
+---
+
+### Step 1: Create 3 Oracle Linux Instances
+* **OS:** Oracle Linux 8/9
+* **Shape:** VM.Standard.E4.Flex (1 OCPU, 6 GB RAM is sufficient)
+* Can be kept in the same VCN
+* Assign Public IPs to keep the setup straightforward
+
+**Instance Names:**
+* `ol-dev-1`
+* `ol-dev-2`
+* `ol-test-1`
+
+---
+
+### Step 2: Create Dynamic Group
+* Navigate to: **Identity & Security** → **Domains** → **Dynamic Groups**
+* **Rule:**
+```text
+ALL {instance.compartment.id = '<Compartment_OCID>'}
+```
+*(Alternatively, you can create rules targeting specific instance OCIDs)*
+
+---
+
+### Step 3: Create IAM Policy
+* Create a compartment-level policy:
+```text
+Allow dynamic-group OSMH-DG to use osmh-managed-instances in compartment <compartment-name>
+Allow dynamic-group OSMH-DG to read instances in compartment <compartment-name>
+Allow dynamic-group OSMH-DG to use instance-agent-command-execution-family in compartment <compartment-name>
+```
+
+---
+
+### Step 4: Enable Oracle Cloud Agent Plugins
+* Navigate to: **Instance** → **Oracle Cloud Agent**
+* **Enable:**
+  * OS Management Hub Agent
+  * Run Command
+* Wait 5–10 minutes for initialization.
+
+---
+
+### Step 5: Open OS Management Hub
+* Navigate to: **Menu** → **Compute** → **OS Management Hub**
+* Check: **Managed Instances**
+* All 3 instances should be visible and active.
+
+---
+
+### Step 6: Create Groups
+* Navigate to: **OS Management Hub** → **Groups**
+
+#### Dev Group
+* Add:
+  * `ol-dev-1`
+  * `ol-dev-2`
+
+#### Test Group
+* Add:
+  * `ol-test-1`
+
+---
+
+### Step 7: Check Available Updates
+* Navigate to: **Managed Instance** → **View Updates**
+* OSMH will display available packages and updates.
+
+---
+
+### Step 8: Create Patch Job
+* Navigate to: **OS Management Hub** → **Jobs** → **Create Job**
+* **Configuration:**
+  * **Update Type:** Security Updates
+  * **Target:** Dev Group
+  * **Execution:** Run Now or Schedule Later
+
+---
+
+### Step 9: Schedule Job
+* **Example:**
+  * Every Sunday at 02:00 AM
+  * Or run immediately for lab testing purposes.
+
+---
+
+### Step 10: Monitor Work Requests
+* Navigate to: **OSMH** → **Jobs** → **Work Requests**
+* **Verify lifecycle states:**
+  * Accepted
+  * In Progress
+  * Succeeded
+
+---
+
+### Step 11: Validate
+Log in to the instance and execute:
+```bash
+sudo dnf check-update
+```
+or
+```bash
+rpm -qa | tail
+```
+Verify that the updates are installed.
+
+---
+
+
+
+
+
 create dynamic group
-
-
 
 <img width="1917" height="606" alt="image" src="https://github.com/user-attachments/assets/d55698a0-d8e3-455f-8bc5-5ba5eb1fea61" />
 
@@ -99,4 +226,28 @@ Succeeded
 
 <img width="1917" height="711" alt="image" src="https://github.com/user-attachments/assets/8ace4a37-569a-4789-98f2-b6f6abbbaafa" />
 
+<img width="1692" height="715" alt="image" src="https://github.com/user-attachments/assets/8d746844-f263-4326-b2ef-df891c3e1a93" />
+
+Step 11: Validate
+
+## login on Instance :
+
+~~~
+sudo dnf check-update
+~~~
+OR
+~~~
+rpm -qa | tail
+~~~
+
+<img width="1917" height="1015" alt="image" src="https://github.com/user-attachments/assets/4b693c8f-8385-4562-bbf8-039aaa3f05d8" />
+
+<img width="642" height="252" alt="image" src="https://github.com/user-attachments/assets/0a8b316d-801b-425f-bf6a-496b43825f64" />
+
+
+Check that updates are installed.
+
+
+### Interview Summary 
+"We created Oracle Linux instances, enabled the Oracle Cloud Agent and OS Management Hub plugin, configured the required IAM policies, and onboarded the instances into OSMH. After the instances appeared as managed instances, we created Dev and Test groups, checked available updates, and created patch jobs targeting specific groups. The jobs were scheduled during maintenance windows, monitored through Work Requests, and post-patch validation was performed to ensure application and service availability."
 
