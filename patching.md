@@ -1,4 +1,21 @@
+## What is Patching in OCI?
 
+**Patching** is the process of applying updates, security fixes, bug fixes, and performance improvements to operating systems and software running on OCI compute instances.
+
+Organizations perform patching regularly to keep servers secure, stable, and compliant with organizational security standards.
+
+## Why Do We Use Patching?
+
+- **Security Enhancement** – Fixes known vulnerabilities and protects systems from security threats.
+- **Bug Fixes** – Resolves software defects and operational issues.
+- **Performance Improvement** – Improves system stability and overall performance.
+- **Compliance Requirements** – Helps meet security and regulatory standards.
+- **Feature Updates** – Provides access to new enhancements and supported functionalities.
+- **System Reliability** – Reduces the risk of failures caused by outdated packages and software.
+
+## OCI OS Management Hub (OSMH)
+
+In OCI, patching can be automated and centrally managed using **OS Management Hub (OSMH)**. It allows administrators to organize instances into groups, create patch jobs, schedule maintenance windows, monitor patch status, and maintain consistent patch levels across environments such as Dev, Test, and Production.
 
 ### Suggested Setup
 
